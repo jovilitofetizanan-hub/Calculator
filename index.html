@@ -177,7 +177,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C9</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C10</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -206,30 +206,6 @@
       <option>San Juan</option>
       <option>San Fernando</option>
     </select>
-  </section>
-
-  <section class="ticket">
-    <div class="ticket-head"><h2>Discount</h2></div>
-    <div class="field">
-      <select id="discountType">
-        <option value="none">No Discount</option>
-        <option value="senior">Senior Citizen Discount</option>
-        <option value="pwd">PWD Discount</option>
-        <option value="other">Other Discount</option>
-      </select>
-    </div>
-    <div class="field" id="personsField" hidden>
-      <label class="field-label" for="discountPersons">No. of Senior/PWD Persons</label>
-      <input type="number" id="discountPersons" min="0" step="1" placeholder="e.g. 2">
-    </div>
-    <div class="field" id="percentField" hidden>
-      <select id="discountPercent">
-        <option value="5">5%</option>
-        <option value="10">10%</option>
-        <option value="15">15%</option>
-      </select>
-    </div>
-    <div class="hint" id="discountHint"></div>
   </section>
 
   <section class="ticket">
@@ -281,10 +257,6 @@
         <label class="field-label" for="guestAddressInput">Address</label>
         <input type="text" id="guestAddressInput" placeholder="(optional)" autocomplete="off">
       </div>
-      <div>
-        <label class="field-label" for="waiterInput">Waiter</label>
-        <input type="text" id="waiterInput" placeholder="Name / Employee Code" autocomplete="off">
-      </div>
     </div>
 
     <div class="field-row">
@@ -315,7 +287,35 @@
         <input type="text" id="timeInput" autocomplete="off">
       </div>
     </div>
+    <div class="field">
+      <label class="field-label" for="waiterInput">Waiter</label>
+      <input type="text" id="waiterInput" placeholder="Name / Employee Code" autocomplete="off">
+    </div>
     <div class="hint" id="orderMeta" style="margin-top:4px;"></div>
+
+    <div style="margin-top:14px; padding-top:14px; border-top:1.5px dashed var(--border);">
+      <div class="ticket-head"><h2>Discount</h2></div>
+      <div class="field">
+        <select id="discountType">
+          <option value="none">No Discount</option>
+          <option value="senior">Senior Citizen Discount</option>
+          <option value="pwd">PWD Discount</option>
+          <option value="other">Other Discount</option>
+        </select>
+      </div>
+      <div class="field" id="personsField" hidden>
+        <label class="field-label" for="discountPersons">No. of Senior/PWD Persons</label>
+        <input type="number" id="discountPersons" min="0" step="1" placeholder="e.g. 2">
+      </div>
+      <div class="field" id="percentField" hidden>
+        <select id="discountPercent">
+          <option value="5">5%</option>
+          <option value="10">10%</option>
+          <option value="15">15%</option>
+        </select>
+      </div>
+      <div class="hint" id="discountHint"></div>
+    </div>
 
     <table class="receipt" style="margin-top:14px;">
       <thead><tr><th class="num">Qty</th><th>Items</th><th class="num">Amount</th><th></th></tr></thead>
