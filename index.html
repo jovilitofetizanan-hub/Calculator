@@ -169,7 +169,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C12</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C13</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -183,11 +183,6 @@
       <div class="hint" id="pinError"></div>
     </div>
   </section>
-
-  <div class="banner" id="sampleBanner" hidden>
-    <strong>This is still sample data.</strong> Prices in the menu list below are placeholders — send Jovi the real prices to update.
-  </div>
-
 
   <section class="ticket">
     <details class="admin" id="calcDetails">
@@ -452,16 +447,138 @@
   "use strict";
 
   var SEED_MENU = [
-    { code:"01", name:"Steamed Rice", price:20, category:"Main Dish" },
-    { code:"02", name:"Sinigang na Baboy", price:165, category:"Main Dish" },
-    { code:"03", name:"Adobong Manok", price:145, category:"Main Dish" },
-    { code:"04", name:"Sisig", price:155, category:"Main Dish" },
-    { code:"05", name:"Pork BBQ (per stick)", price:35, category:"Main Dish" },
-    { code:"06", name:"Lumpiang Shanghai (order)", price:110, category:"Main Dish" },
-    { code:"07", name:"Pancit Canton", price:120, category:"Main Dish" },
-    { code:"08", name:"Iced Tea", price:45, category:"Drinks" },
-    { code:"09", name:"Softdrinks", price:40, category:"Drinks" },
-    { code:"10", name:"Bottled Water", price:25, category:"Drinks" }
+    { code:"APP-01", name:"Calamares", price:450, category:"Appetizer" },
+    { code:"APP-02", name:"Italian Cheese Sticks", price:300, category:"Appetizer" },
+    { code:"APP-03", name:"Chicharon Bulaklak", price:550, category:"Appetizer" },
+    { code:"APP-04", name:"Kinilaw na Salmon at Tuna", price:550, category:"Appetizer" },
+    { code:"APP-05", name:"Beef Salpicao", price:850, category:"Appetizer" },
+    { code:"SOU-01", name:"Rustica Soup", price:495, category:"Soup" },
+    { code:"SOU-02", name:"Lomi Soup", price:400, category:"Soup" },
+    { code:"SOU-03", name:"Fresh Mushroom Soup", price:475, category:"Soup" },
+    { code:"SOU-04", name:"Holotay Soup", price:450, category:"Soup" },
+    { code:"SOU-05", name:"Spinach Soup", price:450, category:"Soup" },
+    { code:"SOU-06", name:"Swam na Mais", price:450, category:"Soup" },
+    { code:"SAL-01", name:"Chef’s Salad", price:375, category:"Salad and Ensalada" },
+    { code:"SAL-02", name:"Caesar Salad", price:395, category:"Salad and Ensalada" },
+    { code:"SAL-03", name:"Ensaladang Kangkong", price:395, category:"Salad and Ensalada" },
+    { code:"SAL-04", name:"Ensaladang Paco", price:395, category:"Salad and Ensalada" },
+    { code:"SAL-05", name:"Ensaladang Talong", price:400, category:"Salad and Ensalada" },
+    { code:"SAL-06", name:"Ensaladang Mangga", price:395, category:"Salad and Ensalada" },
+    { code:"VEG-01", name:"Ampalaya Con Carne", price:425, category:"Vegetables" },
+    { code:"VEG-02", name:"Seafood Chopsuey", price:450, category:"Vegetables" },
+    { code:"VEG-03", name:"Fresh Lumpiang Ubod", price:395, category:"Vegetables" },
+    { code:"VEG-04", name:"Sauteed Beef Broccoli and Cauliflower", price:475, category:"Vegetables" },
+    { code:"VEG-05", name:"Pinakbet", price:450, category:"Vegetables" },
+    { code:"VEG-06", name:"Apan Apan", price:375, category:"Vegetables" },
+    { code:"VEG-07", name:"Sauteed Broccoli with Oyster Sauce", price:475, category:"Vegetables" },
+    { code:"SHR-01", name:"Spicy Prawns", price:550, category:"Shrimps / Prawns" },
+    { code:"SHR-02", name:"Cameron Rebosado", price:550, category:"Shrimps / Prawns" },
+    { code:"SHR-03", name:"Buttered Prawns", price:550, category:"Shrimps / Prawns" },
+    { code:"SHR-04", name:"Prawn Salted Egg with Mango Salsa", price:575, category:"Shrimps / Prawns" },
+    { code:"SHR-05", name:"Sinigang na Sugpo", price:650, category:"Shrimps / Prawns" },
+    { code:"SHR-06", name:"Grilled Tiger Prawn with Chimichurri Sauce", price:750, category:"Shrimps / Prawns" },
+    { code:"SHR-07", name:"Cheesy Baked Tiger Prawn", price:775, category:"Shrimps / Prawns" },
+    { code:"SHR-08", name:"Thai Seafood Roll", price:500, category:"Shrimps / Prawns" },
+    { code:"FIS-01", name:"Cream Dory Wrapped in Bacon", price:610, category:"Fish" },
+    { code:"FIS-02", name:"Fish Fillet with Black Bean Sauce", price:550, category:"Fish" },
+    { code:"FIS-03", name:"Adobong Itlog ng Isda", price:525, category:"Fish" },
+    { code:"FIS-04", name:"Crispy Tiyan in Bangus", price:550, category:"Fish" },
+    { code:"FIS-05", name:"Fish Fillet Sweet and Sour", price:595, category:"Fish" },
+    { code:"FIS-06", name:"Cheesy Salmon w/ Lemon Butter Sauce", price:825, category:"Fish" },
+    { code:"FIS-07", name:"Grilled Tuna Belly", price:650, category:"Fish" },
+    { code:"FIS-08", name:"Sinigang na Tiyan ng Bangus", price:625, category:"Fish" },
+    { code:"FIS-09", name:"Inihaw na Ulo ng Salmon", price:600, category:"Fish" },
+    { code:"FIS-10", name:"Fish Fillet Chili Garlic", price:550, category:"Fish" },
+    { code:"CHK-01", name:"Crispy Fried Chicken (Whole)", price:650, category:"Chicken" },
+    { code:"CHK-02", name:"Crispy Fried Chicken (Half)", price:325, category:"Chicken" },
+    { code:"CHK-03", name:"Honey Fried Chicken (Whole)", price:700, category:"Chicken" },
+    { code:"CHK-04", name:"Honey Fried Chicken (Half)", price:350, category:"Chicken" },
+    { code:"CHK-05", name:"Chicken Ala Pobre", price:550, category:"Chicken" },
+    { code:"CHK-06", name:"Cheesy Chicken", price:595, category:"Chicken" },
+    { code:"CHK-07", name:"Skewered Chicken Inasal", price:550, category:"Chicken" },
+    { code:"POR-01", name:"Crispy Pata", price:1150, category:"Pork" },
+    { code:"POR-02", name:"Crispy Pata Sisig", price:1250, category:"Pork" },
+    { code:"POR-03", name:"Lechon Kawali", price:610, category:"Pork" },
+    { code:"POR-04", name:"Pork Binagoongan", price:575, category:"Pork" },
+    { code:"POR-05", name:"Lumpiang Shanghai", price:500, category:"Pork" },
+    { code:"POR-06", name:"Smoked Baby Back Ribs", price:850, category:"Pork" },
+    { code:"POR-07", name:"Salt and Pepper Spareribs", price:595, category:"Pork" },
+    { code:"POR-08", name:"Pork Sisig", price:550, category:"Pork" },
+    { code:"POR-09", name:"Pata Tim", price:1150, category:"Pork" },
+    { code:"SIN-01", name:"Sinigang na Halo (Ulo, Tiyan, Sugpo at Itlog ng Isda)", price:725, category:"Sinigang ni Rustica" },
+    { code:"SIN-02", name:"Sinigang na Tiyan ng Bangus", price:625, category:"Sinigang ni Rustica" },
+    { code:"SIN-03", name:"Sinigang na Tadyang ng Baka", price:750, category:"Sinigang ni Rustica" },
+    { code:"SIN-04", name:"Sinigang na Sugpo", price:650, category:"Sinigang ni Rustica" },
+    { code:"SIN-05", name:"Sinigang na Bangus sa Mangga", price:700, category:"Sinigang ni Rustica" },
+    { code:"SIN-06", name:"Sinigang na Ulo ng Salmon", price:700, category:"Sinigang ni Rustica" },
+    { code:"BEF-01", name:"Crispy Tadyang ng Baka", price:850, category:"Beef" },
+    { code:"BEF-02", name:"Kare Kareng Baka", price:610, category:"Beef" },
+    { code:"BEF-03", name:"Roast Beef w/ Mushroom Sauce", price:595, category:"Beef" },
+    { code:"BEF-04", name:"Beef Bulalo", price:850, category:"Beef" },
+    { code:"BEF-05", name:"Barbeque Beef Ribs with Black Pepper Sauce", price:875, category:"Beef" },
+    { code:"BEF-06", name:"Beef Kaldereta", price:610, category:"Beef" },
+    { code:"BEF-07", name:"Sinigang na Tadyang ng Baka", price:750, category:"Beef" },
+    { code:"BEF-08", name:"Beef Casserole", price:600, category:"Beef" },
+    { code:"SQD-01", name:"Inihaw na Pusit", price:625, category:"Squid" },
+    { code:"SQD-02", name:"Spicy Pusit", price:550, category:"Squid" },
+    { code:"SQD-03", name:"Cheesy Pusit with Lemon Butter Sauce", price:625, category:"Squid" },
+    { code:"SQD-04", name:"Stuffed Pusit with Ginger Sauce", price:650, category:"Squid" },
+    { code:"RIC-01", name:"Beef Yang Chow Rice", price:475, category:"Rice" },
+    { code:"RIC-02", name:"Shrimp Yang Chow Rice", price:450, category:"Rice" },
+    { code:"RIC-03", name:"Seafood Fried Rice", price:475, category:"Rice" },
+    { code:"RIC-04", name:"Garlic Fried Rice", price:350, category:"Rice" },
+    { code:"RIC-05", name:"Pork Binagoongan Rice", price:450, category:"Rice" },
+    { code:"RIC-06", name:"Pork Asado Fried Rice", price:450, category:"Rice" },
+    { code:"RIC-07", name:"Steamed Rice (1 Cup)", price:70, category:"Rice" },
+    { code:"RIC-08", name:"Steamed Rice (1/2 Cup)", price:35, category:"Rice" },
+    { code:"NOD-01", name:"Pancit Buko", price:450, category:"Noodles & Pasta" },
+    { code:"NOD-02", name:"Bihon Guisado", price:450, category:"Noodles & Pasta" },
+    { code:"NOD-03", name:"Pancit Canton Guisado", price:450, category:"Noodles & Pasta" },
+    { code:"NOD-04", name:"Sotanghon Guisado", price:450, category:"Noodles & Pasta" },
+    { code:"NOD-05", name:"Carbonara", price:375, category:"Noodles & Pasta" },
+    { code:"NOD-06", name:"Chami Guisado", price:400, category:"Noodles & Pasta" },
+    { code:"MER-01", name:"Turon con Langka", price:250, category:"Merienda" },
+    { code:"MER-02", name:"Palitaw", price:200, category:"Merienda" },
+    { code:"MER-03", name:"Clubhouse Sandwich", price:300, category:"Merienda" },
+    { code:"MER-04", name:"Garlic Bread (2 pcs)", price:100, category:"Merienda" },
+    { code:"LAU-01", name:"Lauriat 1 (Good for 8 to 10 persons)", price:6650, category:"Lauriat Menu" },
+    { code:"LAU-02", name:"Lauriat 2 (Good for 8 to 10 persons)", price:7530, category:"Lauriat Menu" },
+    { code:"LAU-03", name:"Lauriat 3 (Good for 8 to 10 persons)", price:8730, category:"Lauriat Menu" },
+    { code:"HOT-01", name:"Tsokolate de Batirol (3 Pax)", price:350, category:"Hot Beverages" },
+    { code:"HOT-02", name:"Hot Tea", price:75, category:"Hot Beverages" },
+    { code:"HOT-03", name:"Coffee", price:85, category:"Hot Beverages" },
+    { code:"HOT-04", name:"Calamansi Juice", price:85, category:"Hot Beverages" },
+    { code:"JUC-01", name:"Ice Tea", price:95, category:"Juices and Others" },
+    { code:"JUC-02", name:"Softdrinks in Can", price:80, category:"Juices and Others" },
+    { code:"JUC-03", name:"Mineral Water", price:75, category:"Juices and Others" },
+    { code:"JUC-04", name:"Buko Juice", price:125, category:"Juices and Others" },
+    { code:"JUC-05", name:"Mango Juice", price:125, category:"Juices and Others" },
+    { code:"JUC-06", name:"Pineapple Juice", price:125, category:"Juices and Others" },
+    { code:"JUC-07", name:"Cold Calamansi Juice", price:155, category:"Juices and Others" },
+    { code:"JUC-08", name:"Mango Tango Juice", price:175, category:"Juices and Others" },
+    { code:"JUC-09", name:"Orange Mango Juice", price:175, category:"Juices and Others" },
+    { code:"JUC-10", name:"Freshly Squeezed Lemon Juice", price:155, category:"Juices and Others" },
+    { code:"JUC-11", name:"Cucumber Pineapple Juice", price:175, category:"Juices and Others" },
+    { code:"SHA-01", name:"Four Seasons Shake", price:200, category:"Fresh Fruit Shake" },
+    { code:"SHA-02", name:"Buko Pandan Shake", price:175, category:"Fresh Fruit Shake" },
+    { code:"SHA-03", name:"Banana Shake", price:125, category:"Fresh Fruit Shake" },
+    { code:"SHA-04", name:"Fresh Watermelon Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-05", name:"Apple Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-06", name:"Ripe Mango Shake", price:185, category:"Fresh Fruit Shake" },
+    { code:"SHA-07", name:"Green Mango Shake", price:185, category:"Fresh Fruit Shake" },
+    { code:"SHA-08", name:"Melon Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-09", name:"Buko Shake", price:175, category:"Fresh Fruit Shake" },
+    { code:"SHA-10", name:"Orange Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-11", name:"Carrot Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-12", name:"Cucumber Calamansi Shake", price:175, category:"Fresh Fruit Shake" },
+    { code:"SHA-13", name:"Chocolate Shake", price:150, category:"Fresh Fruit Shake" },
+    { code:"SHA-14", name:"Avocado Shake (Seasonal)", price:175, category:"Fresh Fruit Shake" },
+    { code:"WIN-01", name:"Red Wine / White Wine (per bottle)", price:1000, category:"Wine & Beers" },
+    { code:"WIN-02", name:"San Miguel Beer in Can", price:85, category:"Wine & Beers" },
+    { code:"WIN-03", name:"San Miguel Beer in Light", price:85, category:"Wine & Beers" },
+    { code:"DES-01", name:"Buko Pandan", price:150, category:"Dessert" },
+    { code:"DES-02", name:"Fruit Salad", price:125, category:"Dessert" },
+    { code:"DES-03", name:"Leche Flan", price:100, category:"Dessert" }
   ];
   var DEFAULT_PIN = "RUSTICA2026";
   // Each branch gets its own separate deployment of this same file — only this one line
@@ -476,7 +593,7 @@
    "calcExpr","calcResult","codeError",
    "orderTicket","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
    "orderTotal","saveStatusNote","saveOrderBtn","clearOrderBtn",
-   "menuTicket","menuList","sampleBanner","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
+   "menuTicket","menuList","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
    "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
    "guestsToday","guestsMonth","guestsYear","guestsAllTime",
    "cashToday","cardToday","cashAllTime","cardAllTime",
@@ -522,7 +639,6 @@
   // ---------- Admin lock/unlock (10x tap on title, no other hint) ----------
   function applyAdminVisibility(){
     var on = state.adminUnlocked;
-    els.sampleBanner.hidden = !on;
     els.salesTicket.hidden = !on;
     els.logTicket.hidden = !on;
     els.pinSettingTicket.hidden = !on;
