@@ -169,7 +169,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C11</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C12</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -280,15 +280,22 @@
           <label class="field-label" for="discountType">Discount</label>
           <select id="discountType">
             <option value="none">No Discount</option>
-            <option value="senior">Senior Citizen Discount</option>
-            <option value="pwd">PWD Discount</option>
+            <option value="seniorpwd">Senior/PWD Discount</option>
             <option value="other">Other Discount</option>
           </select>
         </div>
       </div>
       <div class="field" id="personsField" hidden>
-        <label class="field-label" for="discountPersons">No. of Senior/PWD Persons</label>
-        <input type="number" id="discountPersons" min="0" step="1" placeholder="e.g. 2">
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="discountSeniorPersons">No. of Senior Citizens</label>
+            <input type="number" id="discountSeniorPersons" min="0" step="1" placeholder="e.g. 2">
+          </div>
+          <div>
+            <label class="field-label" for="discountPwdPersons">No. of PWD</label>
+            <input type="number" id="discountPwdPersons" min="0" step="1" placeholder="e.g. 1">
+          </div>
+        </div>
       </div>
       <div class="field" id="percentField" hidden>
         <select id="discountPercent">
@@ -323,6 +330,13 @@
         <label class="field-label" for="cashierInput">Cashier</label>
         <input type="text" id="cashierInput" placeholder="Name" autocomplete="off">
       </div>
+      <div>
+        <label class="field-label" for="paymentModeInput">Mode of Payment</label>
+        <select id="paymentModeInput">
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+        </select>
+      </div>
     </div>
 
     <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">Save Order to Log</button>
@@ -347,7 +361,70 @@
       <div class="sales-tile"><div class="label">This Year</div><div class="value mono" id="salesYear">₱0.00</div></div>
       <div class="sales-tile"><div class="label">All-Time</div><div class="value mono" id="salesAllTime">₱0.00</div></div>
     </div>
+
+    <div class="ticket-head" style="margin-top:16px;"><h2>Total Guests (Dine In)</h2></div>
+    <div class="sales-grid">
+      <div class="sales-tile"><div class="label">Today</div><div class="value mono" id="guestsToday">0</div></div>
+      <div class="sales-tile"><div class="label">This Month</div><div class="value mono" id="guestsMonth">0</div></div>
+      <div class="sales-tile"><div class="label">This Year</div><div class="value mono" id="guestsYear">0</div></div>
+      <div class="sales-tile"><div class="label">All-Time</div><div class="value mono" id="guestsAllTime">0</div></div>
+    </div>
+
+    <div class="ticket-head" style="margin-top:16px;"><h2>Sales by Payment Mode</h2></div>
+    <div class="sales-grid">
+      <div class="sales-tile"><div class="label">Cash (Today)</div><div class="value mono" id="cashToday">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">Card (Today)</div><div class="value mono" id="cardToday">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">Cash (All-Time)</div><div class="value mono" id="cashAllTime">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">Card (All-Time)</div><div class="value mono" id="cardAllTime">₱0.00</div></div>
+    </div>
+
     <div style="margin-top:12px;" id="osGapsPanel"></div>
+
+    <details class="admin" style="margin-top:14px;">
+      <summary>All O.S. # Used (organized)</summary>
+      <div class="admin-body" id="osUsedPanel"></div>
+    </details>
+
+    <details class="admin" style="margin-top:10px;">
+      <summary>Table Turnover</summary>
+      <div class="admin-body" id="tableTurnoverPanel"></div>
+    </details>
+
+    <details class="admin" style="margin-top:10px;">
+      <summary>Voided / Cancelled Orders</summary>
+      <div class="admin-body" id="voidedPanel"></div>
+    </details>
+
+    <details class="admin" style="margin-top:10px;">
+      <summary>O.S. Booklet Issuance</summary>
+      <div class="admin-body">
+        <div class="hint" style="margin-bottom:8px;">Record ito tuwing may ibibigay na bagong booklet ng Order Slip sa isang waiter — ito ang magiging batayan kung sino ang responsable sa buong booklet. (Simplified: walang physical signature capture — ang Cashier name dito ang nagsisilbing confirmation.)</div>
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="bkWaiterInput">Waiter</label>
+            <input type="text" id="bkWaiterInput" placeholder="Name / Employee Code" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="bkCashierInput">Cashier (confirms release)</label>
+            <input type="text" id="bkCashierInput" placeholder="Name" autocomplete="off">
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="bkStartInput">O.S. # Start</label>
+            <input type="text" id="bkStartInput" inputmode="numeric" autocomplete="off">
+          </div>
+          <div>
+            <label class="field-label" for="bkEndInput">O.S. # End</label>
+            <input type="text" id="bkEndInput" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="bkSaveBtn" type="button" style="width:100%; margin-top:4px;">Record Booklet Issuance</button>
+        <div class="hint" id="bkNote" style="margin-top:6px;"></div>
+        <div style="margin-top:10px;" id="bkListPanel"></div>
+      </div>
+    </details>
+
     <button class="btn btn-ghost btn-sm" id="exportSalesBtn" type="button" style="margin-top:14px; width:100%;">⬇ Export Sales Data (CSV)</button>
     <div class="hint" id="exportNote" style="margin-top:6px;"></div>
   </section>
@@ -392,8 +469,8 @@
   var BRANCH_CODE = "CALC-SRF";
 
   var els = {};
-  ["discountType","personsField","discountPersons","percentField","discountPercent","discountHint",
-   "tableInput","osInput","paxInput","cashierInput","waiterInput","orderMeta",
+  ["discountType","personsField","discountSeniorPersons","discountPwdPersons","percentField","discountPercent","discountHint",
+   "tableInput","osInput","paxInput","cashierInput","waiterInput","orderMeta","paymentModeInput",
    "guestNameInput","guestAddressInput","dateInput","timeInput",
    "dineInBtn","takeOutBtn","slipNoDisplay",
    "calcExpr","calcResult","codeError",
@@ -401,6 +478,10 @@
    "orderTotal","saveStatusNote","saveOrderBtn","clearOrderBtn",
    "menuTicket","menuList","sampleBanner","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
    "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
+   "guestsToday","guestsMonth","guestsYear","guestsAllTime",
+   "cashToday","cardToday","cashAllTime","cardAllTime",
+   "osUsedPanel","tableTurnoverPanel","voidedPanel",
+   "bkWaiterInput","bkCashierInput","bkStartInput","bkEndInput","bkSaveBtn","bkNote","bkListPanel",
    "exportSalesBtn","exportNote","logTicket","logList",
    "pinSettingTicket","newPinInput","savePinBtn","pinSaveNote"
   ].forEach(function(id){ els[id] = document.getElementById(id); });
@@ -410,7 +491,8 @@
     currentOrder: [],   // [{code,name,price,qty}]
     adminUnlocked: false,
     pinHash: null,
-    allOrders: []
+    allOrders: [],
+    booklets: []   // [{id,waiter,osStart,osEnd,cashier,issuedAt}]
   };
 
   // All data (log, PIN) is local to this device/browser only —
@@ -437,7 +519,7 @@
     return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
   }
 
-  // ---------- Admin lock/unlock (5x tap on title, no other hint) ----------
+  // ---------- Admin lock/unlock (10x tap on title, no other hint) ----------
   function applyAdminVisibility(){
     var on = state.adminUnlocked;
     els.sampleBanner.hidden = !on;
@@ -451,8 +533,8 @@
   els.appTitle.addEventListener("click", function(){
     var now = Date.now();
     secretTaps.push(now);
-    secretTaps = secretTaps.filter(function(t){ return now - t < 2000; });
-    if (secretTaps.length < 5) return;
+    secretTaps = secretTaps.filter(function(t){ return now - t < 3000; });
+    if (secretTaps.length < 10) return;
     secretTaps = [];
 
     if (state.adminUnlocked){
@@ -495,20 +577,25 @@
   // ---------- Discount ----------
   els.discountType.addEventListener("change", function(){
     var v = els.discountType.value;
-    els.personsField.hidden = !(v === "senior" || v === "pwd");
+    els.personsField.hidden = v !== "seniorpwd";
     els.percentField.hidden = v !== "other";
     renderOrder();
   });
-  els.discountPersons.addEventListener("input", renderOrder);
+  els.discountSeniorPersons.addEventListener("input", renderOrder);
+  els.discountPwdPersons.addEventListener("input", renderOrder);
   els.discountPercent.addEventListener("change", renderOrder);
 
-  function computeDiscount(subtotal, type, personsVal, paxVal, percentVal){
-    if (type === "senior" || type === "pwd"){
-      var label = type === "senior" ? "Senior Citizen Discount" : "PWD Discount";
-      var persons = Math.max(0, Math.round(Number(personsVal) || 0));
+  // Senior Citizen and PWD can both be present in the same group bill — both get the
+  // same BIR treatment (20% discount, VAT-exempt on their share), so their counts are
+  // combined into one qualifying-persons total.
+  function computeDiscount(subtotal, type, seniorVal, pwdVal, paxVal, percentVal){
+    if (type === "seniorpwd"){
+      var seniorN = Math.max(0, Math.round(Number(seniorVal) || 0));
+      var pwdN = Math.max(0, Math.round(Number(pwdVal) || 0));
+      var persons = seniorN + pwdN;
       var totalPax = Math.max(0, Math.round(Number(paxVal) || 0));
       if (!persons || !totalPax){
-        return { label: null, amount: 0, total: subtotal, warn: "Enter No. of Persons (Order Slip) and No. of Senior/PWD Persons to compute this discount." };
+        return { label: null, amount: 0, total: subtotal, warn: "Enter No. of Persons (Order Slip) and No. of Senior Citizens / PWD to compute this discount.", seniorN: seniorN, pwdN: pwdN };
       }
       var cappedPersons = Math.min(persons, totalPax);
       var perHead = subtotal / totalPax;
@@ -518,19 +605,23 @@
       var discAmt = vatable * 0.20;
       var qualifyingTotal = vatable - discAmt;
       var total = qualifyingTotal + nonQualifying;
+      var breakdown = [];
+      if (seniorN) breakdown.push(seniorN + " Senior");
+      if (pwdN) breakdown.push(pwdN + " PWD");
       return {
-        label: label + " (" + cappedPersons + " of " + totalPax + " pax)",
+        label: "Senior/PWD Discount (" + cappedPersons + " of " + totalPax + " pax" + (breakdown.length ? ": " + breakdown.join(", ") : "") + ")",
         amount: subtotal - total,
         total: total,
-        warn: (persons > totalPax) ? ("No. of Senior/PWD Persons exceeds No. of Persons — " + totalPax + " used.") : null
+        warn: (persons > totalPax) ? ("No. of Senior Citizens + PWD exceeds No. of Persons — " + totalPax + " used.") : null,
+        seniorN: seniorN, pwdN: pwdN
       };
     }
     if (type === "other"){
       var pct = Math.max(0, Math.min(100, Number(percentVal) || 0));
       var amount = subtotal * (pct / 100);
-      return { label: "Discount (" + pct + "%)", amount: amount, total: subtotal - amount, warn: null };
+      return { label: "Discount (" + pct + "%)", amount: amount, total: subtotal - amount, warn: null, seniorN: 0, pwdN: 0 };
     }
-    return { label: null, amount: 0, total: subtotal, warn: null };
+    return { label: null, amount: 0, total: subtotal, warn: null, seniorN: 0, pwdN: 0 };
   }
 
   // ---------- Menu code reference ----------
@@ -679,7 +770,8 @@
     els.discountType.value = "none";
     els.personsField.hidden = true;
     els.percentField.hidden = true;
-    els.discountPersons.value = "";
+    els.discountSeniorPersons.value = "";
+    els.discountPwdPersons.value = "";
     renderOrder();
   });
 
@@ -701,7 +793,8 @@
     for (var bi = 0; bi < BLANK_ROWS; bi++){
       rows += '<tr class="blank-row">' +
         '<td><input type="text" inputmode="numeric" class="row-input row-qty" data-blank="' + bi + '" placeholder="Qty" autocomplete="off"></td>' +
-        '<td><input type="text" class="row-input row-code" data-blank="' + bi + '" placeholder="Code" autocomplete="off"></td>' +
+        '<td><input type="text" class="row-input row-code" data-blank="' + bi + '" placeholder="Code" autocomplete="off">' +
+          '<div class="item-sub row-namehint" data-blank="' + bi + '" style="min-height:14px;"></div></td>' +
         '<td class="num mono row-amount" data-blank="' + bi + '">—</td>' +
         '<td></td>' +
       '</tr>';
@@ -715,7 +808,7 @@
     });
 
     var subtotal = subtotalOf(state.currentOrder);
-    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPersons.value, els.paxInput.value, els.discountPercent.value);
+    var disc = computeDiscount(subtotal, els.discountType.value, els.discountSeniorPersons.value, els.discountPwdPersons.value, els.paxInput.value, els.discountPercent.value);
     els.sumSubtotal.textContent = peso(subtotal);
     if (disc.label){
       els.sumDiscountLine.hidden = false;
@@ -734,17 +827,26 @@
     return {
       qty: els.orderRows.querySelector('.row-qty[data-blank="' + idx + '"]'),
       code: els.orderRows.querySelector('.row-code[data-blank="' + idx + '"]'),
-      amount: els.orderRows.querySelector('.row-amount[data-blank="' + idx + '"]')
+      amount: els.orderRows.querySelector('.row-amount[data-blank="' + idx + '"]'),
+      nameHint: els.orderRows.querySelector('.row-namehint[data-blank="' + idx + '"]')
     };
   }
+  // Shows the item's full name (small text) right after the code the cashier just typed,
+  // so they have a reference and don't get confused with the wrong code.
   function previewBlankRow(idx){
     var r = blankRowEls(idx);
     if (!r.qty || !r.code || !r.amount) return;
-    var item = findByCode(r.code.value.trim());
-    if (!item){ r.amount.textContent = "—"; return; }
+    var codeVal = r.code.value.trim();
+    var item = findByCode(codeVal);
+    if (!item){
+      r.amount.textContent = "—";
+      if (r.nameHint) r.nameHint.textContent = codeVal ? "No matching item" : "";
+      return;
+    }
     var qty = parseInt(r.qty.value, 10);
     if (!qty || qty <= 0) qty = 1;
     r.amount.textContent = peso(item.price * qty);
+    if (r.nameHint) r.nameHint.textContent = item.name + " — " + peso(item.price);
   }
   var committingRow = false;
   function commitBlankRow(idx){
@@ -798,7 +900,7 @@
   els.saveOrderBtn.addEventListener("click", function(){
     if (!state.currentOrder.length) return;
     var subtotal = subtotalOf(state.currentOrder);
-    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPersons.value, els.paxInput.value, els.discountPercent.value);
+    var disc = computeDiscount(subtotal, els.discountType.value, els.discountSeniorPersons.value, els.discountPwdPersons.value, els.paxInput.value, els.discountPercent.value);
     var order = {
       id: "o" + Date.now() + Math.random().toString(36).slice(2,6),
       branch: BRANCH_CODE,
@@ -810,12 +912,15 @@
       pax: els.paxInput.value.trim(),
       cashier: els.cashierInput.value.trim(),
       waiter: els.waiterInput.value.trim(),
+      paymentMode: els.paymentModeInput.value,
       dateDisplay: els.dateInput.value.trim(),
       timeDisplay: els.timeInput.value.trim(),
       items: state.currentOrder.map(function(l){ return { code: l.code, name: l.name, qty: l.qty, lineTotal: l.price * l.qty }; }),
       subtotal: subtotal,
       discountLabel: disc.label,
       discountAmount: disc.amount,
+      seniorCount: disc.seniorN || 0,
+      pwdCount: disc.pwdN || 0,
       total: disc.total,
       voided: false,
       createdAt: new Date().toISOString()
@@ -836,7 +941,9 @@
       els.discountType.value = "none";
       els.personsField.hidden = true;
       els.percentField.hidden = true;
-      els.discountPersons.value = "";
+      els.discountSeniorPersons.value = "";
+      els.discountPwdPersons.value = "";
+      els.paymentModeInput.value = "Cash";
       updateOrderMeta();
       renderOrder();
     } catch(err){
@@ -887,6 +994,7 @@
       if (d.pax) metaBits.push(d.pax + " pax");
       if (d.cashier) metaBits.push(escapeHtml(d.cashier));
       if (d.waiter) metaBits.push("Waiter: " + escapeHtml(d.waiter));
+      if (d.paymentMode) metaBits.push(escapeHtml(d.paymentMode));
       if (d.discountLabel) metaBits.push(escapeHtml(d.discountLabel));
       if (d.voided && d.voidedBy) metaBits.push("Voided by " + escapeHtml(d.voidedBy));
       html += '<div class="log-row"' + (d.voided ? ' style="opacity:.55;"' : '') + '>' +
@@ -907,20 +1015,49 @@
     var now = new Date();
     var today = new Date(); today.setHours(0,0,0,0);
     var allTime = 0, todayTotal = 0, monthTotal = 0, yearTotal = 0;
+    var guestsAllTime = 0, guestsToday = 0, guestsMonth = 0, guestsYear = 0;
+    var cashAllTime = 0, cashToday = 0, cardAllTime = 0, cardToday = 0;
     orders.forEach(function(o){
       var t = Number(o.total) || 0;
       allTime += t;
       var d = new Date(o.createdAt);
-      if (!isNaN(d)){
-        if (d >= today) todayTotal += t;
-        if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) monthTotal += t;
-        if (d.getFullYear() === now.getFullYear()) yearTotal += t;
+      var isToday = !isNaN(d) && d >= today;
+      var isThisMonth = !isNaN(d) && d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      var isThisYear = !isNaN(d) && d.getFullYear() === now.getFullYear();
+      if (isToday) todayTotal += t;
+      if (isThisMonth) monthTotal += t;
+      if (isThisYear) yearTotal += t;
+
+      if (o.dineType === "dine-in"){
+        var p = parseInt(o.pax, 10) || 0;
+        guestsAllTime += p;
+        if (isToday) guestsToday += p;
+        if (isThisMonth) guestsMonth += p;
+        if (isThisYear) guestsYear += p;
+      }
+
+      if (o.paymentMode === "Card"){
+        cardAllTime += t;
+        if (isToday) cardToday += t;
+      } else if (o.paymentMode === "Cash"){
+        cashAllTime += t;
+        if (isToday) cashToday += t;
       }
     });
     els.salesToday.textContent = peso(todayTotal);
     els.salesMonth.textContent = peso(monthTotal);
     els.salesYear.textContent = peso(yearTotal);
     els.salesAllTime.textContent = peso(allTime);
+
+    els.guestsToday.textContent = String(guestsToday);
+    els.guestsMonth.textContent = String(guestsMonth);
+    els.guestsYear.textContent = String(guestsYear);
+    els.guestsAllTime.textContent = String(guestsAllTime);
+
+    els.cashToday.textContent = peso(cashToday);
+    els.cardToday.textContent = peso(cardToday);
+    els.cashAllTime.textContent = peso(cashAllTime);
+    els.cardAllTime.textContent = peso(cardAllTime);
 
     var gaps = findMissingOS(state.allOrders || []);
     if (gaps.length){
@@ -932,27 +1069,158 @@
     } else {
       els.osGapsPanel.innerHTML = "";
     }
+
+    renderOsUsed();
+    renderTableTurnover();
+    renderVoidedReport();
+    renderBooklets();
   }
 
   // ---------- O.S. # gap check per waiter (triplicate slips — flag a missing/skipped number) ----------
+  // When a booklet has been recorded for a waiter (see OS Booklet Issuance), its full
+  // start–end range is used as the basis of responsibility — not just the span between
+  // the lowest and highest O.S. # that waiter actually used.
   function findMissingOS(orders){
-    var byWaiter = {};
+    var byWaiterNums = {};
     orders.forEach(function(o){
       var w = (o.waiter || "").trim();
       var n = parseInt(o.osNumber, 10);
       if (!w || isNaN(n)) return;
-      (byWaiter[w] = byWaiter[w] || []).push(n);
+      (byWaiterNums[w] = byWaiterNums[w] || []).push(n);
     });
+    var byWaiterBooklets = {};
+    (state.booklets || []).forEach(function(b){
+      var w = (b.waiter || "").trim();
+      if (!w) return;
+      (byWaiterBooklets[w] = byWaiterBooklets[w] || []).push(b);
+    });
+    var waiters = {};
+    Object.keys(byWaiterNums).forEach(function(w){ waiters[w] = true; });
+    Object.keys(byWaiterBooklets).forEach(function(w){ waiters[w] = true; });
+
     var out = [];
-    Object.keys(byWaiter).sort().forEach(function(w){
-      var nums = byWaiter[w].slice().sort(function(a,b){ return a - b; });
-      var missing = [];
-      for (var i = nums[0]; i <= nums[nums.length - 1]; i++){
-        if (nums.indexOf(i) === -1) missing.push(i);
+    Object.keys(waiters).sort().forEach(function(w){
+      var used = (byWaiterNums[w] || []).slice();
+      var books = byWaiterBooklets[w];
+      var missingSet = {};
+      if (books && books.length){
+        books.forEach(function(b){
+          var s = parseInt(b.osStart, 10), e = parseInt(b.osEnd, 10);
+          if (isNaN(s) || isNaN(e)) return;
+          for (var i = s; i <= e; i++){
+            if (used.indexOf(i) === -1) missingSet[i] = true;
+          }
+        });
+      } else if (used.length){
+        used.sort(function(a,b){ return a - b; });
+        for (var i2 = used[0]; i2 <= used[used.length - 1]; i2++){
+          if (used.indexOf(i2) === -1) missingSet[i2] = true;
+        }
       }
+      var missing = Object.keys(missingSet).map(Number).sort(function(a,b){ return a - b; });
       if (missing.length) out.push({ waiter: w, missing: missing });
     });
     return out;
+  }
+
+  // ---------- All O.S. # used, organized by waiter ----------
+  function renderOsUsed(){
+    var orders = state.allOrders || [];
+    var byWaiter = {};
+    orders.forEach(function(o){
+      var w = (o.waiter || "").trim() || "(No Waiter Recorded)";
+      var n = parseInt(o.osNumber, 10);
+      if (isNaN(n)) return;
+      (byWaiter[w] = byWaiter[w] || []).push({ n: n, voided: !!o.voided });
+    });
+    var keys = Object.keys(byWaiter);
+    if (!keys.length){ els.osUsedPanel.innerHTML = '<div class="empty-state">No O.S. numbers recorded yet.</div>'; return; }
+    var html = "";
+    keys.sort().forEach(function(w){
+      var nums = byWaiter[w].slice().sort(function(a,b){ return a.n - b.n; });
+      var chips = nums.map(function(x){
+        return '<span class="code-chip"' + (x.voided ? ' style="opacity:.5; text-decoration:line-through;"' : '') + '>#' + x.n + '</span>';
+      }).join(" ");
+      html += '<div style="margin-bottom:10px;"><div class="hint" style="font-weight:600; color:var(--ink);">' + escapeHtml(w) + '</div>' +
+        '<div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;">' + chips + '</div></div>';
+    });
+    els.osUsedPanel.innerHTML = html;
+  }
+
+  // ---------- Table turnover (Table # supports multi-value free text, e.g. "5, 6") ----------
+  function renderTableTurnover(){
+    var orders = (state.allOrders || []).filter(function(o){ return !o.voided; });
+    var counts = {};
+    orders.forEach(function(o){
+      var raw = (o.table || "").trim();
+      if (!raw) return;
+      raw.split(/[,;/]+/).map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(tbl){
+        counts[tbl] = (counts[tbl] || 0) + 1;
+      });
+    });
+    var keys = Object.keys(counts);
+    if (!keys.length){ els.tableTurnoverPanel.innerHTML = '<div class="empty-state">No table data yet.</div>'; return; }
+    keys.sort(function(a, b){
+      var na = parseFloat(a), nb = parseFloat(b);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    });
+    var html = keys.map(function(k){
+      return '<div class="branch-sales-row"><span>Table ' + escapeHtml(k) + '</span><span class="mono">' + counts[k] + '&times; turnover</span></div>';
+    }).join("");
+    els.tableTurnoverPanel.innerHTML = html;
+  }
+
+  // ---------- Voided / cancelled orders — who voided/cancelled it ----------
+  function renderVoidedReport(){
+    var voided = (state.allOrders || []).filter(function(o){ return o.voided; });
+    if (!voided.length){ els.voidedPanel.innerHTML = '<div class="empty-state">No voided/cancelled orders.</div>'; return; }
+    var html = voided.map(function(o){
+      var d = new Date(o.voidedAt || o.createdAt);
+      var dateStr = isNaN(d) ? "" : d.toLocaleString("en-PH", { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" });
+      var bits = ["Voided by " + escapeHtml(o.voidedBy || "—"), dateStr];
+      if (o.table) bits.push("Table " + escapeHtml(o.table));
+      if (o.waiter) bits.push("Waiter: " + escapeHtml(o.waiter));
+      return '<div class="log-row"><div class="top"><span class="branch">O.S. #' + escapeHtml(o.osNumber || "—") + '</span>' +
+        '<span class="amount mono">' + peso(o.total) + '</span></div>' +
+        '<div class="meta">' + bits.join(' &middot; ') + '</div></div>';
+    }).join("");
+    els.voidedPanel.innerHTML = html;
+  }
+
+  // ---------- O.S. Booklet Issuance (basis/record for waiter responsibility) ----------
+  els.bkSaveBtn.addEventListener("click", function(){
+    var waiter = els.bkWaiterInput.value.trim();
+    var cashier = els.bkCashierInput.value.trim();
+    var s = parseInt(els.bkStartInput.value, 10);
+    var e = parseInt(els.bkEndInput.value, 10);
+    if (!waiter || !cashier){ els.bkNote.textContent = "Kailangan ang Waiter at Cashier (bilang confirmation)."; return; }
+    if (isNaN(s) || isNaN(e) || e < s){ els.bkNote.textContent = "Invalid O.S. # range."; return; }
+    state.booklets.push({
+      id: "b" + Date.now() + Math.random().toString(36).slice(2,6),
+      waiter: waiter, cashier: cashier, osStart: s, osEnd: e,
+      issuedAt: new Date().toISOString()
+    });
+    LS.set("rcbs-booklets", state.booklets);
+    els.bkWaiterInput.value = ""; els.bkCashierInput.value = "";
+    els.bkStartInput.value = ""; els.bkEndInput.value = "";
+    els.bkNote.textContent = "Naitala ✓";
+    renderBooklets();
+    renderSales();
+  });
+
+  function renderBooklets(){
+    var list = state.booklets || [];
+    if (!list.length){ els.bkListPanel.innerHTML = '<div class="empty-state">Wala pang naitalang booklet.</div>'; return; }
+    var sorted = list.slice().sort(function(a,b){ return new Date(b.issuedAt) - new Date(a.issuedAt); });
+    var html = sorted.map(function(b){
+      var d = new Date(b.issuedAt);
+      var dateStr = isNaN(d) ? "" : d.toLocaleString("en-PH", { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" });
+      return '<div class="log-row"><div class="top"><span class="branch">' + escapeHtml(b.waiter) + '</span>' +
+        '<span class="amount mono">#' + b.osStart + '&ndash;#' + b.osEnd + '</span></div>' +
+        '<div class="meta">Released by ' + escapeHtml(b.cashier) + ' &middot; ' + dateStr + '</div></div>';
+    }).join("");
+    els.bkListPanel.innerHTML = html;
   }
 
   // ---------- Export sales data (for OTG extraction) ----------
@@ -962,7 +1230,7 @@
   }
   els.exportSalesBtn.addEventListener("click", async function(){
     var orders = state.allOrders || [];
-    var header = ["Date/Time","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Waiter","Pax","Cashier","Items","Subtotal","Discount","Discount Amount","Total","Status","Voided By"];
+    var header = ["Date/Time","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Waiter","Pax","Cashier","Mode of Payment","Items","Subtotal","Discount","Senior Count","PWD Count","Discount Amount","Total","Status","Voided By"];
     var lines = [header.map(toCsvCell).join(",")];
     orders.forEach(function(o){
       var itemsStr = (o.items || []).map(function(it){ return (it.name || "?") + " x" + (it.qty != null ? it.qty : "?"); }).join(" | ");
@@ -970,8 +1238,9 @@
         o.createdAt || "", o.branch || "",
         (o.dineType === "dine-in" ? "Dine In" : (o.dineType === "take-out" ? "Take Out" : "")),
         (o.guestName || ""), (o.guestAddress || ""),
-        (o.table || ""), (o.osNumber || ""), (o.waiter || ""), (o.pax || ""), (o.cashier || ""), itemsStr,
+        (o.table || ""), (o.osNumber || ""), (o.waiter || ""), (o.pax || ""), (o.cashier || ""), (o.paymentMode || ""), itemsStr,
         (o.subtotal != null ? o.subtotal : ""), (o.discountLabel || ""),
+        (o.seniorCount || ""), (o.pwdCount || ""),
         (o.discountAmount != null ? o.discountAmount : ""), (o.total != null ? o.total : ""),
         (o.voided ? "VOID" : ""), (o.voidedBy || "")
       ].map(toCsvCell).join(","));
@@ -1010,6 +1279,7 @@
 
     state.allOrders = LS.get("rcbs-orders", []);
     renderLog(state.allOrders.slice(0, 50));
+    state.booklets = LS.get("rcbs-booklets", []);
 
     try{
       if (sessionStorage.getItem("rcbs-admin-unlocked") === "1") state.adminUnlocked = true;
