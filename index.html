@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculator</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Calculator</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2B4C7E">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -168,16 +163,13 @@
   .lock-panel{ display:flex; flex-direction:column; gap:10px; }
   .empty-state{ color:var(--ink-muted); font-size:13px; padding:10px 0; }
   footer.note{ font-size:11.5px; color:var(--ink-muted); text-align:center; padding-top:4px; }
-</style>
-</head>
-<body>
-
+</style><body>
 
 <div class="app">
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C10</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C11</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -196,17 +188,6 @@
     <strong>This is still sample data.</strong> Prices in the menu list below are placeholders — send Jovi the real prices to update.
   </div>
 
-  <section class="ticket">
-    <div class="ticket-head"><h2>Branch</h2></div>
-    <select id="branchSelect">
-      <option value="">— Select branch —</option>
-      <option>Angeles</option>
-      <option>Cabanatuan</option>
-      <option>San Rafael</option>
-      <option>San Juan</option>
-      <option>San Fernando</option>
-    </select>
-  </section>
 
   <section class="ticket">
     <details class="admin" id="calcDetails">
@@ -287,21 +268,23 @@
         <input type="text" id="timeInput" autocomplete="off">
       </div>
     </div>
-    <div class="field">
-      <label class="field-label" for="waiterInput">Waiter</label>
-      <input type="text" id="waiterInput" placeholder="Name / Employee Code" autocomplete="off">
-    </div>
     <div class="hint" id="orderMeta" style="margin-top:4px;"></div>
 
     <div style="margin-top:14px; padding-top:14px; border-top:1.5px dashed var(--border);">
-      <div class="ticket-head"><h2>Discount</h2></div>
-      <div class="field">
-        <select id="discountType">
-          <option value="none">No Discount</option>
-          <option value="senior">Senior Citizen Discount</option>
-          <option value="pwd">PWD Discount</option>
-          <option value="other">Other Discount</option>
-        </select>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="waiterInput">Waiter</label>
+          <input type="text" id="waiterInput" placeholder="Name / Employee Code" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="discountType">Discount</label>
+          <select id="discountType">
+            <option value="none">No Discount</option>
+            <option value="senior">Senior Citizen Discount</option>
+            <option value="pwd">PWD Discount</option>
+            <option value="other">Other Discount</option>
+          </select>
+        </div>
       </div>
       <div class="field" id="personsField" hidden>
         <label class="field-label" for="discountPersons">No. of Senior/PWD Persons</label>
@@ -364,7 +347,6 @@
       <div class="sales-tile"><div class="label">This Year</div><div class="value mono" id="salesYear">₱0.00</div></div>
       <div class="sales-tile"><div class="label">All-Time</div><div class="value mono" id="salesAllTime">₱0.00</div></div>
     </div>
-    <div style="margin-top:12px;" id="salesByBranch"></div>
     <div style="margin-top:12px;" id="osGapsPanel"></div>
     <button class="btn btn-ghost btn-sm" id="exportSalesBtn" type="button" style="margin-top:14px; width:100%;">⬇ Export Sales Data (CSV)</button>
     <div class="hint" id="exportNote" style="margin-top:6px;"></div>
@@ -405,9 +387,12 @@
     { code:"10", name:"Bottled Water", price:25, category:"Drinks" }
   ];
   var DEFAULT_PIN = "RUSTICA2026";
+  // Each branch gets its own separate deployment of this same file — only this one line
+  // changes per branch (e.g. "CALC-ANG" for Angeles, "CALC-CAB" for Cabanatuan, etc.)
+  var BRANCH_CODE = "CALC-SRF";
 
   var els = {};
-  ["branchSelect","discountType","personsField","discountPersons","percentField","discountPercent","discountHint",
+  ["discountType","personsField","discountPersons","percentField","discountPercent","discountHint",
    "tableInput","osInput","paxInput","cashierInput","waiterInput","orderMeta",
    "guestNameInput","guestAddressInput","dateInput","timeInput",
    "dineInBtn","takeOutBtn","slipNoDisplay",
@@ -415,7 +400,7 @@
    "orderTicket","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
    "orderTotal","saveStatusNote","saveOrderBtn","clearOrderBtn",
    "menuTicket","menuList","sampleBanner","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
-   "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","salesByBranch","osGapsPanel",
+   "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
    "exportSalesBtn","exportNote","logTicket","logList",
    "pinSettingTicket","newPinInput","savePinBtn","pinSaveNote"
   ].forEach(function(id){ els[id] = document.getElementById(id); });
@@ -741,12 +726,8 @@
     }
     els.orderTotal.textContent = peso(disc.total);
     els.discountHint.textContent = disc.warn || "";
-    els.saveOrderBtn.disabled = state.currentOrder.length === 0 || !els.branchSelect.value;
+    els.saveOrderBtn.disabled = state.currentOrder.length === 0;
   }
-  els.branchSelect.addEventListener("change", function(){
-    try{ localStorage.setItem("rcbs-branch", els.branchSelect.value); }catch(e){}
-    renderOrder();
-  });
 
   // ---------- Direct entry on the Order Slip (Qty + Code per row, like paper) ----------
   function blankRowEls(idx){
@@ -816,12 +797,11 @@
   }
   els.saveOrderBtn.addEventListener("click", function(){
     if (!state.currentOrder.length) return;
-    if (!els.branchSelect.value){ alert("Please select a branch first."); return; }
     var subtotal = subtotalOf(state.currentOrder);
     var disc = computeDiscount(subtotal, els.discountType.value, els.discountPersons.value, els.paxInput.value, els.discountPercent.value);
     var order = {
       id: "o" + Date.now() + Math.random().toString(36).slice(2,6),
-      branch: els.branchSelect.value,
+      branch: BRANCH_CODE,
       dineType: dineType,
       guestName: els.guestNameInput.value.trim(),
       guestAddress: els.guestAddressInput.value.trim(),
@@ -927,7 +907,6 @@
     var now = new Date();
     var today = new Date(); today.setHours(0,0,0,0);
     var allTime = 0, todayTotal = 0, monthTotal = 0, yearTotal = 0;
-    var byBranch = {};
     orders.forEach(function(o){
       var t = Number(o.total) || 0;
       allTime += t;
@@ -937,16 +916,11 @@
         if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) monthTotal += t;
         if (d.getFullYear() === now.getFullYear()) yearTotal += t;
       }
-      byBranch[o.branch] = (byBranch[o.branch] || 0) + t;
     });
     els.salesToday.textContent = peso(todayTotal);
     els.salesMonth.textContent = peso(monthTotal);
     els.salesYear.textContent = peso(yearTotal);
     els.salesAllTime.textContent = peso(allTime);
-    var rows = Object.keys(byBranch).sort().map(function(b){
-      return '<div class="branch-sales-row"><span>' + escapeHtml(b) + '</span><span class="mono">' + peso(byBranch[b]) + '</span></div>';
-    }).join("");
-    els.salesByBranch.innerHTML = rows || '<div class="empty-state">No data yet.</div>';
 
     var gaps = findMissingOS(state.allOrders || []);
     if (gaps.length){
@@ -1038,8 +1012,6 @@
     renderLog(state.allOrders.slice(0, 50));
 
     try{
-      var lastBranch = localStorage.getItem("rcbs-branch");
-      if (lastBranch) els.branchSelect.value = lastBranch;
       if (sessionStorage.getItem("rcbs-admin-unlocked") === "1") state.adminUnlocked = true;
 
       var savedOs = localStorage.getItem("rcbs-os");
@@ -1067,6 +1039,4 @@ if ("serviceWorker" in navigator){
   });
 }
 </script>
-
-</body>
-</html>
+</body></html>
