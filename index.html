@@ -213,44 +213,56 @@
     <div class="field">
       <select id="discountType">
         <option value="none">No Discount</option>
-        <option value="senior">Senior Citizen / PWD (20% + VAT-exempt)</option>
-        <option value="percent">Percentage Discount</option>
+        <option value="senior">Senior Citizen Discount</option>
+        <option value="pwd">PWD Discount</option>
+        <option value="other">Other Discount</option>
       </select>
     </div>
-    <div class="field" id="percentField" hidden>
-      <input type="number" id="discountPercent" min="0" max="100" step="1" placeholder="Enter % e.g. 10">
+    <div class="field" id="personsField" hidden>
+      <label class="field-label" for="discountPersons">No. of Senior/PWD Persons</label>
+      <input type="number" id="discountPersons" min="0" step="1" placeholder="e.g. 2">
     </div>
+    <div class="field" id="percentField" hidden>
+      <select id="discountPercent">
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+      </select>
+    </div>
+    <div class="hint" id="discountHint"></div>
   </section>
 
   <section class="ticket">
-    <div class="ticket-head"><h2>Calculator</h2></div>
-    <div class="calc-display">
-      <div class="calc-row">
-        <span class="calc-label">CODE</span>
-        <span class="mono calc-value" id="calcCodeDisplay">—</span>
+    <details class="admin" id="calcDetails">
+      <summary>Calculator</summary>
+      <div class="admin-body">
+        <div class="calc-display">
+          <div class="mono" id="calcExpr" style="text-align:right; font-size:13px; color:var(--ink-muted); min-height:16px;">&nbsp;</div>
+          <div class="mono calc-value" id="calcResult" style="text-align:right; font-size:28px;">0</div>
+        </div>
+        <div class="calc-grid">
+          <button type="button" class="calc-key calc-fn" data-k="clear">C</button>
+          <button type="button" class="calc-key calc-fn" data-k="back">⌫</button>
+          <button type="button" class="calc-key calc-fn" data-k="percent">%</button>
+          <button type="button" class="calc-key calc-fn" data-k="div">÷</button>
+          <button type="button" class="calc-key" data-k="7">7</button>
+          <button type="button" class="calc-key" data-k="8">8</button>
+          <button type="button" class="calc-key" data-k="9">9</button>
+          <button type="button" class="calc-key calc-fn" data-k="mul">×</button>
+          <button type="button" class="calc-key" data-k="4">4</button>
+          <button type="button" class="calc-key" data-k="5">5</button>
+          <button type="button" class="calc-key" data-k="6">6</button>
+          <button type="button" class="calc-key calc-fn" data-k="sub">−</button>
+          <button type="button" class="calc-key" data-k="1">1</button>
+          <button type="button" class="calc-key" data-k="2">2</button>
+          <button type="button" class="calc-key" data-k="3">3</button>
+          <button type="button" class="calc-key calc-fn" data-k="add">+</button>
+          <button type="button" class="calc-key" data-k="0" style="grid-column: span 2;">0</button>
+          <button type="button" class="calc-key" data-k="dot">.</button>
+          <button type="button" class="calc-key calc-eq" data-k="eq">=</button>
+        </div>
       </div>
-      <div class="calc-row">
-        <span class="calc-label">QTY</span>
-        <span class="mono calc-value" id="calcQtyDisplay">1</span>
-      </div>
-    </div>
-    <div class="calc-grid">
-      <button type="button" class="calc-key" data-k="1">1</button>
-      <button type="button" class="calc-key" data-k="2">2</button>
-      <button type="button" class="calc-key" data-k="3">3</button>
-      <button type="button" class="calc-key calc-fn" data-k="back">⌫</button>
-      <button type="button" class="calc-key" data-k="4">4</button>
-      <button type="button" class="calc-key" data-k="5">5</button>
-      <button type="button" class="calc-key" data-k="6">6</button>
-      <button type="button" class="calc-key calc-fn" data-k="clear">C</button>
-      <button type="button" class="calc-key" data-k="7">7</button>
-      <button type="button" class="calc-key" data-k="8">8</button>
-      <button type="button" class="calc-key" data-k="9">9</button>
-      <button type="button" class="calc-key calc-fn" data-k="x">×</button>
-      <button type="button" class="calc-key" data-k="0">0</button>
-      <button type="button" class="calc-key" data-k="00">00</button>
-      <button type="button" class="calc-key calc-eq" data-k="eq">=</button>
-    </div>
+    </details>
     <div class="hint" id="codeError" style="margin-top:8px;"></div>
   </section>
 
@@ -294,6 +306,10 @@
         <label class="field-label" for="timeInput">Time</label>
         <input type="text" id="timeInput" autocomplete="off">
       </div>
+    </div>
+    <div class="field">
+      <label class="field-label" for="waiterInput">Waiter</label>
+      <input type="text" id="waiterInput" placeholder="Name / Employee Code" autocomplete="off">
     </div>
     <div class="hint" id="orderMeta" style="margin-top:4px;"></div>
 
@@ -345,6 +361,7 @@
       <div class="sales-tile"><div class="label">All-Time</div><div class="value mono" id="salesAllTime">₱0.00</div></div>
     </div>
     <div style="margin-top:12px;" id="salesByBranch"></div>
+    <div style="margin-top:12px;" id="osGapsPanel"></div>
     <button class="btn btn-ghost btn-sm" id="exportSalesBtn" type="button" style="margin-top:14px; width:100%;">⬇ Export Sales Data (CSV)</button>
     <div class="hint" id="exportNote" style="margin-top:6px;"></div>
   </section>
@@ -386,15 +403,15 @@
   var DEFAULT_PIN = "RUSTICA2026";
 
   var els = {};
-  ["branchSelect","discountType","percentField","discountPercent",
-   "tableInput","osInput","paxInput","cashierInput","orderMeta",
+  ["branchSelect","discountType","personsField","discountPersons","percentField","discountPercent","discountHint",
+   "tableInput","osInput","paxInput","cashierInput","waiterInput","orderMeta",
    "guestNameInput","guestAddressInput","dateInput","timeInput",
    "dineInBtn","takeOutBtn","slipNoDisplay",
-   "calcCodeDisplay","calcQtyDisplay","codeError",
+   "calcExpr","calcResult","codeError",
    "orderTicket","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
    "orderTotal","saveStatusNote","saveOrderBtn","clearOrderBtn",
    "menuTicket","menuList","sampleBanner","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
-   "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","salesByBranch",
+   "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","salesByBranch","osGapsPanel",
    "exportSalesBtn","exportNote","logTicket","logList",
    "pinSettingTicket","newPinInput","savePinBtn","pinSaveNote"
   ].forEach(function(id){ els[id] = document.getElementById(id); });
@@ -488,24 +505,43 @@
 
   // ---------- Discount ----------
   els.discountType.addEventListener("change", function(){
-    els.percentField.hidden = els.discountType.value !== "percent";
+    var v = els.discountType.value;
+    els.personsField.hidden = !(v === "senior" || v === "pwd");
+    els.percentField.hidden = v !== "other";
     renderOrder();
   });
-  els.discountPercent.addEventListener("input", renderOrder);
+  els.discountPersons.addEventListener("input", renderOrder);
+  els.discountPercent.addEventListener("change", renderOrder);
 
-  function computeDiscount(subtotal, type, percentVal){
-    if (type === "senior"){
-      var vatable = subtotal / 1.12;
+  function computeDiscount(subtotal, type, personsVal, paxVal, percentVal){
+    if (type === "senior" || type === "pwd"){
+      var label = type === "senior" ? "Senior Citizen Discount" : "PWD Discount";
+      var persons = Math.max(0, Math.round(Number(personsVal) || 0));
+      var totalPax = Math.max(0, Math.round(Number(paxVal) || 0));
+      if (!persons || !totalPax){
+        return { label: null, amount: 0, total: subtotal, warn: "Enter No. of Persons (Order Slip) and No. of Senior/PWD Persons to compute this discount." };
+      }
+      var cappedPersons = Math.min(persons, totalPax);
+      var perHead = subtotal / totalPax;
+      var qualifying = perHead * cappedPersons;
+      var nonQualifying = subtotal - qualifying;
+      var vatable = qualifying / 1.12;
       var discAmt = vatable * 0.20;
-      var total = vatable - discAmt;
-      return { label: "Senior/PWD Discount (20% + VAT-exempt)", amount: subtotal - total, total: total };
+      var qualifyingTotal = vatable - discAmt;
+      var total = qualifyingTotal + nonQualifying;
+      return {
+        label: label + " (" + cappedPersons + " of " + totalPax + " pax)",
+        amount: subtotal - total,
+        total: total,
+        warn: (persons > totalPax) ? ("No. of Senior/PWD Persons exceeds No. of Persons — " + totalPax + " used.") : null
+      };
     }
-    if (type === "percent"){
+    if (type === "other"){
       var pct = Math.max(0, Math.min(100, Number(percentVal) || 0));
       var amount = subtotal * (pct / 100);
-      return { label: "Discount (" + pct + "%)", amount: amount, total: subtotal - amount };
+      return { label: "Discount (" + pct + "%)", amount: amount, total: subtotal - amount, warn: null };
     }
-    return { label: null, amount: 0, total: subtotal };
+    return { label: null, amount: 0, total: subtotal, warn: null };
   }
 
   // ---------- Menu code reference ----------
@@ -529,54 +565,82 @@
     els.menuList.innerHTML = html;
   }
 
-  // ---------- Order encoding (calculator keypad) ----------
-  // mode "code": typing the menu code. mode "qty": typing the quantity.
-  // "×" switches from code to qty. "=" confirms. "C" clears everything.
-  var calc = { mode: "code", code: "", qty: "" };
+  // ---------- Calculator (ordinary 4-function calculator) ----------
+  var OP_SYMBOL = { add: "+", sub: "−", mul: "×", div: "÷" };
+  var calc = { display: "0", first: null, operator: null, waitingForSecond: false };
 
-  function renderCalc(){
-    els.calcCodeDisplay.textContent = calc.code || "—";
-    els.calcQtyDisplay.textContent = calc.qty || "1";
-    els.calcQtyDisplay.parentElement.style.opacity = calc.mode === "qty" ? "1" : ".5";
-    els.calcCodeDisplay.parentElement.style.opacity = calc.mode === "code" ? "1" : ".5";
-  }
-  function resetCalc(){
-    calc = { mode: "code", code: "", qty: "" };
-    els.codeError.textContent = "";
-    renderCalc();
-  }
-  function confirmCalcEntry(){
-    var code = calc.code.trim();
-    var qty = Math.max(1, Math.round(Number(calc.qty) || 1));
-    if (!code){ els.codeError.textContent = "Enter a menu code first."; return; }
-    var item = findByCode(code);
-    if (!item){
-      els.codeError.innerHTML = '<span class="pill pill-warn">No item with code "' + escapeHtml(code) + '"</span>';
-      return;
+  function calcFormat(n){
+    if (n === null || typeof n === "undefined" || !isFinite(n)) return "Error";
+    if (Number.isInteger(n) && Math.abs(n) < 1e15) return String(n);
+    var s = n.toPrecision(12);
+    if (s.indexOf("e") === -1 && s.indexOf(".") !== -1){
+      s = s.replace(/0+$/, "").replace(/\.$/, "");
     }
-    var existing = state.currentOrder.find(function(l){ return l.code === item.code; });
-    if (existing){ existing.qty += qty; }
-    else { state.currentOrder.push({ code: item.code, name: item.name, price: item.price, qty: qty }); }
-    resetCalc();
-    renderOrder();
+    return s;
+  }
+  function renderCalc(){
+    els.calcResult.textContent = calc.display;
+    els.calcExpr.textContent = calc.operator ? (calcFormat(calc.first) + " " + OP_SYMBOL[calc.operator]) : " ";
+  }
+  function calcInputDigit(d){
+    if (calc.waitingForSecond){ calc.display = d; calc.waitingForSecond = false; return; }
+    calc.display = (calc.display === "0") ? d : (calc.display.length < 14 ? calc.display + d : calc.display);
+  }
+  function calcInputDot(){
+    if (calc.waitingForSecond){ calc.display = "0."; calc.waitingForSecond = false; return; }
+    if (calc.display.indexOf(".") === -1) calc.display += ".";
+  }
+  function calcBackspace(){
+    if (calc.waitingForSecond) return;
+    calc.display = calc.display.length > 1 ? calc.display.slice(0, -1) : "0";
+  }
+  function calcClear(){
+    calc = { display: "0", first: null, operator: null, waitingForSecond: false };
+  }
+  function calcPercent(){
+    calc.display = calcFormat(parseFloat(calc.display) / 100);
+  }
+  function calcCompute(){
+    var a = calc.first, b = parseFloat(calc.display), r;
+    switch (calc.operator){
+      case "add": r = a + b; break;
+      case "sub": r = a - b; break;
+      case "mul": r = a * b; break;
+      case "div": r = (b === 0) ? NaN : a / b; break;
+      default: r = b;
+    }
+    return r;
+  }
+  function calcChooseOperator(op){
+    var val = parseFloat(calc.display);
+    if (calc.operator && !calc.waitingForSecond){
+      var r = calcCompute();
+      calc.display = calcFormat(r);
+      calc.first = r;
+    } else {
+      calc.first = val;
+    }
+    calc.operator = op;
+    calc.waitingForSecond = true;
+  }
+  function calcEquals(){
+    if (!calc.operator) return;
+    var r = calcCompute();
+    calc.display = calcFormat(r);
+    calc.operator = null;
+    calc.first = null;
+    calc.waitingForSecond = false;
   }
   document.querySelectorAll(".calc-key").forEach(function(btn){
     btn.addEventListener("click", function(){
       var k = btn.getAttribute("data-k");
-      if (k === "clear"){ resetCalc(); return; }
-      if (k === "x"){
-        if (!calc.code.trim()){ els.codeError.textContent = "Enter a menu code first."; return; }
-        calc.mode = "qty"; els.codeError.textContent = ""; renderCalc(); return;
-      }
-      if (k === "eq"){ confirmCalcEntry(); return; }
-      if (k === "back"){
-        if (calc.mode === "code") calc.code = calc.code.slice(0, -1);
-        else calc.qty = calc.qty.slice(0, -1);
-        renderCalc(); return;
-      }
-      // digit (including "00")
-      if (calc.mode === "code"){ calc.code = (calc.code + k).slice(0, 6); }
-      else { calc.qty = (calc.qty + k).replace(/^0+(?=\d)/, "").slice(0, 4); }
+      if (k === "clear"){ calcClear(); renderCalc(); return; }
+      if (k === "back"){ calcBackspace(); renderCalc(); return; }
+      if (k === "percent"){ calcPercent(); renderCalc(); return; }
+      if (k === "dot"){ calcInputDot(); renderCalc(); return; }
+      if (k === "eq"){ calcEquals(); renderCalc(); return; }
+      if (k === "add" || k === "sub" || k === "mul" || k === "div"){ calcChooseOperator(k); renderCalc(); return; }
+      calcInputDigit(k);
       renderCalc();
     });
   });
@@ -609,11 +673,13 @@
       localStorage.setItem("rcbs-os", els.osInput.value);
       localStorage.setItem("rcbs-pax", els.paxInput.value);
       localStorage.setItem("rcbs-cashier", els.cashierInput.value);
+      localStorage.setItem("rcbs-waiter", els.waiterInput.value);
     }catch(e){}
   }
-  [els.tableInput, els.osInput, els.paxInput, els.cashierInput].forEach(function(el){
+  [els.tableInput, els.osInput, els.paxInput, els.cashierInput, els.waiterInput].forEach(function(el){
     el.addEventListener("input", updateOrderMeta);
   });
+  els.paxInput.addEventListener("input", renderOrder);
 
   els.clearOrderBtn.addEventListener("click", function(){
     state.currentOrder = [];
@@ -621,6 +687,10 @@
     els.guestNameInput.value = ""; els.guestAddressInput.value = "";
     setDineType("");
     stampDateTime();
+    els.discountType.value = "none";
+    els.personsField.hidden = true;
+    els.percentField.hidden = true;
+    els.discountPersons.value = "";
     renderOrder();
   });
 
@@ -656,7 +726,7 @@
     });
 
     var subtotal = subtotalOf(state.currentOrder);
-    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPercent.value);
+    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPersons.value, els.paxInput.value, els.discountPercent.value);
     els.sumSubtotal.textContent = peso(subtotal);
     if (disc.label){
       els.sumDiscountLine.hidden = false;
@@ -666,6 +736,7 @@
       els.sumDiscountLine.hidden = true;
     }
     els.orderTotal.textContent = peso(disc.total);
+    els.discountHint.textContent = disc.warn || "";
     els.saveOrderBtn.disabled = state.currentOrder.length === 0 || !els.branchSelect.value;
   }
   els.branchSelect.addEventListener("change", function(){
@@ -690,7 +761,9 @@
     if (!qty || qty <= 0) qty = 1;
     r.amount.textContent = peso(item.price * qty);
   }
+  var committingRow = false;
   function commitBlankRow(idx){
+    if (committingRow) return; // re-render below can re-trigger focusout on the removed input; ignore re-entry
     var r = blankRowEls(idx);
     if (!r.qty || !r.code) return;
     var code = r.code.value.trim();
@@ -700,6 +773,7 @@
       els.codeError.innerHTML = '<span class="pill pill-warn">No item with code "' + escapeHtml(code) + '"</span>';
       return;
     }
+    committingRow = true;
     var qty = parseInt(r.qty.value, 10);
     if (!qty || qty <= 0) qty = 1;
     var existing = state.currentOrder.find(function(l){ return l.code === item.code; });
@@ -707,6 +781,7 @@
     else { state.currentOrder.push({ code: item.code, name: item.name, price: item.price, qty: qty }); }
     els.codeError.textContent = "";
     renderOrder();
+    committingRow = false;
     var first = els.orderRows.querySelector('.row-qty[data-blank="0"]');
     if (first) first.focus();
   }
@@ -739,7 +814,7 @@
     if (!state.currentOrder.length) return;
     if (!els.branchSelect.value){ alert("Please select a branch first."); return; }
     var subtotal = subtotalOf(state.currentOrder);
-    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPercent.value);
+    var disc = computeDiscount(subtotal, els.discountType.value, els.discountPersons.value, els.paxInput.value, els.discountPercent.value);
     var order = {
       id: "o" + Date.now() + Math.random().toString(36).slice(2,6),
       branch: els.branchSelect.value,
@@ -750,6 +825,7 @@
       osNumber: els.osInput.value.trim(),
       pax: els.paxInput.value.trim(),
       cashier: els.cashierInput.value.trim(),
+      waiter: els.waiterInput.value.trim(),
       dateDisplay: els.dateInput.value.trim(),
       timeDisplay: els.timeInput.value.trim(),
       items: state.currentOrder.map(function(l){ return { code: l.code, name: l.name, qty: l.qty, lineTotal: l.price * l.qty }; }),
@@ -773,6 +849,10 @@
       els.guestNameInput.value = ""; els.guestAddressInput.value = "";
       setDineType("");
       stampDateTime();
+      els.discountType.value = "none";
+      els.personsField.hidden = true;
+      els.percentField.hidden = true;
+      els.discountPersons.value = "";
       updateOrderMeta();
       renderOrder();
     } catch(err){
@@ -780,11 +860,21 @@
     }
   });
 
-  // ---------- VOID (admin-only — removed from sales, not deleted from log) ----------
+  // ---------- VOID (admin-only — removed from sales, not deleted from log; needs supervisor name to confirm) ----------
   function toggleVoid(orderId){
     var ord = state.allOrders.find(function(o){ return o.id === orderId; });
     if (!ord) return;
-    ord.voided = !ord.voided;
+    if (!ord.voided){
+      var supervisor = (window.prompt("Supervisor Name / Employee Code (to confirm this VOID):") || "").trim();
+      if (!supervisor) return;
+      ord.voided = true;
+      ord.voidedBy = supervisor;
+      ord.voidedAt = new Date().toISOString();
+    } else {
+      ord.voided = false;
+      ord.voidedBy = null;
+      ord.voidedAt = null;
+    }
     LS.set("rcbs-orders", state.allOrders);
     renderLog(state.allOrders.slice(0, 50));
     renderSales();
@@ -812,7 +902,9 @@
       if (d.osNumber) metaBits.push("O.S. " + escapeHtml(d.osNumber));
       if (d.pax) metaBits.push(d.pax + " pax");
       if (d.cashier) metaBits.push(escapeHtml(d.cashier));
+      if (d.waiter) metaBits.push("Waiter: " + escapeHtml(d.waiter));
       if (d.discountLabel) metaBits.push(escapeHtml(d.discountLabel));
+      if (d.voided && d.voidedBy) metaBits.push("Voided by " + escapeHtml(d.voidedBy));
       html += '<div class="log-row"' + (d.voided ? ' style="opacity:.55;"' : '') + '>' +
         '<div class="top"><span class="branch">' + escapeHtml(d.branch || "—") + (d.voided ? ' <span class="pill pill-warn">VOID</span>' : '') + '</span><span class="amount mono">' + peso(d.total) + '</span></div>' +
         '<div class="meta">' + metaBits.join(' &middot; ') + '</div>' +
@@ -851,6 +943,38 @@
       return '<div class="branch-sales-row"><span>' + escapeHtml(b) + '</span><span class="mono">' + peso(byBranch[b]) + '</span></div>';
     }).join("");
     els.salesByBranch.innerHTML = rows || '<div class="empty-state">No data yet.</div>';
+
+    var gaps = findMissingOS(state.allOrders || []);
+    if (gaps.length){
+      var gapHtml = '<div class="hint" style="margin-bottom:6px; font-weight:600; color:var(--warn);">⚠ Missing O.S. # (may possibly be lost from the booklet):</div>';
+      gaps.forEach(function(g){
+        gapHtml += '<div class="branch-sales-row"><span>' + escapeHtml(g.waiter) + '</span><span class="mono">#' + g.missing.join(", #") + '</span></div>';
+      });
+      els.osGapsPanel.innerHTML = gapHtml;
+    } else {
+      els.osGapsPanel.innerHTML = "";
+    }
+  }
+
+  // ---------- O.S. # gap check per waiter (triplicate slips — flag a missing/skipped number) ----------
+  function findMissingOS(orders){
+    var byWaiter = {};
+    orders.forEach(function(o){
+      var w = (o.waiter || "").trim();
+      var n = parseInt(o.osNumber, 10);
+      if (!w || isNaN(n)) return;
+      (byWaiter[w] = byWaiter[w] || []).push(n);
+    });
+    var out = [];
+    Object.keys(byWaiter).sort().forEach(function(w){
+      var nums = byWaiter[w].slice().sort(function(a,b){ return a - b; });
+      var missing = [];
+      for (var i = nums[0]; i <= nums[nums.length - 1]; i++){
+        if (nums.indexOf(i) === -1) missing.push(i);
+      }
+      if (missing.length) out.push({ waiter: w, missing: missing });
+    });
+    return out;
   }
 
   // ---------- Export sales data (for OTG extraction) ----------
@@ -860,7 +984,7 @@
   }
   els.exportSalesBtn.addEventListener("click", async function(){
     var orders = state.allOrders || [];
-    var header = ["Date/Time","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Pax","Cashier","Items","Subtotal","Discount","Discount Amount","Total","Status"];
+    var header = ["Date/Time","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Waiter","Pax","Cashier","Items","Subtotal","Discount","Discount Amount","Total","Status","Voided By"];
     var lines = [header.map(toCsvCell).join(",")];
     orders.forEach(function(o){
       var itemsStr = (o.items || []).map(function(it){ return (it.name || "?") + " x" + (it.qty != null ? it.qty : "?"); }).join(" | ");
@@ -868,10 +992,10 @@
         o.createdAt || "", o.branch || "",
         (o.dineType === "dine-in" ? "Dine In" : (o.dineType === "take-out" ? "Take Out" : "")),
         (o.guestName || ""), (o.guestAddress || ""),
-        (o.table || ""), (o.osNumber || ""), (o.pax || ""), (o.cashier || ""), itemsStr,
+        (o.table || ""), (o.osNumber || ""), (o.waiter || ""), (o.pax || ""), (o.cashier || ""), itemsStr,
         (o.subtotal != null ? o.subtotal : ""), (o.discountLabel || ""),
         (o.discountAmount != null ? o.discountAmount : ""), (o.total != null ? o.total : ""),
-        (o.voided ? "VOID" : "")
+        (o.voided ? "VOID" : ""), (o.voidedBy || "")
       ].map(toCsvCell).join(","));
     });
     var csv = "﻿" + lines.join("\r\n");
@@ -918,6 +1042,8 @@
       if (savedOs) els.osInput.value = savedOs;
       var savedCashier = localStorage.getItem("rcbs-cashier");
       if (savedCashier) els.cashierInput.value = savedCashier;
+      var savedWaiter = localStorage.getItem("rcbs-waiter");
+      if (savedWaiter) els.waiterInput.value = savedWaiter;
       // Table # and Pax are not restored (per-order only, should always be fresh each shift)
     }catch(e){}
 
