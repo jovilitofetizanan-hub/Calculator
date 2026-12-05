@@ -169,7 +169,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C13</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C14</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -903,7 +903,10 @@
         '<td class="num mono">' + l.qty + '</td>' +
         '<td><div class="item-name">' + escapeHtml(l.name) + '</div><div class="item-sub"><span class="code-chip">' + escapeHtml(l.code) + '</span></div></td>' +
         '<td class="num mono">' + peso(l.price * l.qty) + '</td>' +
-        '<td><button class="btn btn-danger" type="button" data-idx="' + idx + '">✕</button></td>' +
+        '<td style="white-space:nowrap;">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-edit="' + idx + '" style="padding:4px 7px; font-size:12px;" title="Edit">✎</button> ' +
+          '<button class="btn btn-danger" type="button" data-idx="' + idx + '">✕</button>' +
+        '</td>' +
       '</tr>';
     });
     for (var bi = 0; bi < BLANK_ROWS; bi++){
@@ -920,6 +923,22 @@
       btn.addEventListener("click", function(){
         state.currentOrder.splice(Number(btn.getAttribute("data-idx")), 1);
         renderOrder();
+      });
+    });
+    // Edit a finished/committed row — in case of a wrong Qty or Code, bring it back
+    // into the entry row (Qty + Code) so the cashier can fix and re-enter it.
+    els.orderRows.querySelectorAll("button[data-edit]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var idx = Number(btn.getAttribute("data-edit"));
+        var line = state.currentOrder[idx];
+        if (!line) return;
+        state.currentOrder.splice(idx, 1);
+        renderOrder();
+        var r = blankRowEls(0);
+        if (r.qty) r.qty.value = line.qty;
+        if (r.code) r.code.value = line.code;
+        previewBlankRow(0);
+        if (r.qty) r.qty.focus();
       });
     });
 
