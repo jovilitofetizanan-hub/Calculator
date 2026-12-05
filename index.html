@@ -163,13 +163,31 @@
   .lock-panel{ display:flex; flex-direction:column; gap:10px; }
   .empty-state{ color:var(--ink-muted); font-size:13px; padding:10px 0; }
   footer.note{ font-size:11.5px; color:var(--ink-muted); text-align:center; padding-top:4px; }
+
+  /* ---- Print Receipt (80mm thermal paper) ---- */
+  #printArea{ display:none; }
+  @media print{
+    @page{ size:80mm auto; margin:2mm; }
+    body *{ visibility:hidden; }
+    #printArea, #printArea *{ visibility:visible; }
+    #printArea{
+      display:block; position:absolute; left:0; top:0; width:74mm;
+      font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#000; line-height:1.4;
+    }
+    #printArea .pr-center{ text-align:center; }
+    #printArea .pr-bold{ font-weight:700; }
+    #printArea .pr-rule{ border-top:1px dashed #000; margin:5px 0; }
+    #printArea .pr-row{ display:flex; justify-content:space-between; gap:6px; }
+    #printArea .pr-item{ margin-bottom:2px; }
+    #printArea .pr-total-row{ display:flex; justify-content:space-between; font-weight:700; font-size:13px; }
+  }
 </style><body>
 
 <div class="app">
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C14</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C15</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -335,8 +353,12 @@
     </div>
 
     <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">Save Order to Log</button>
+    <button class="btn btn-ghost btn-sm" id="printReceiptBtn" type="button" style="margin-top:8px; width:100%;">🖨 Print Receipt (80mm)</button>
     <button class="btn btn-ghost btn-sm" id="clearOrderBtn" type="button" style="margin-top:8px; width:100%;">New Order</button>
   </section>
+
+  <!-- Hidden except during actual printing — see @media print below. Built fresh each time "Print Receipt" is pressed. -->
+  <div id="printArea"></div>
 
   <section class="ticket" id="menuTicket">
     <details class="admin" id="adminDetails">
@@ -581,9 +603,10 @@
     { code:"DES-03", name:"Leche Flan", price:100, category:"Dessert" }
   ];
   var DEFAULT_PIN = "RUSTICA2026";
-  // Each branch gets its own separate deployment of this same file — only this one line
-  // changes per branch (e.g. "CALC-ANG" for Angeles, "CALC-CAB" for Cabanatuan, etc.)
+  // Each branch gets its own separate deployment of this same file — only these two lines
+  // change per branch (e.g. "CALC-ANG" / "Rustica Restaurant — Angeles" for Angeles).
   var BRANCH_CODE = "CALC-SRF";
+  var BRANCH_NAME = "Rustica Restaurant — San Rafael, Tarlac";
 
   var els = {};
   ["discountType","personsField","discountSeniorPersons","discountPwdPersons","percentField","discountPercent","discountHint",
@@ -592,7 +615,7 @@
    "dineInBtn","takeOutBtn","slipNoDisplay",
    "calcExpr","calcResult","codeError",
    "orderTicket","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
-   "orderTotal","saveStatusNote","saveOrderBtn","clearOrderBtn",
+   "orderTotal","saveStatusNote","saveOrderBtn","printReceiptBtn","printArea","clearOrderBtn",
    "menuTicket","menuList","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
    "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
    "guestsToday","guestsMonth","guestsYear","guestsAllTime",
@@ -741,9 +764,12 @@
   }
 
   // ---------- Menu code reference ----------
+  // Code matching is case-insensitive: the Code field only LOOKS uppercase (CSS styling),
+  // but what the cashier actually typed may be lowercase (e.g. "app-01"), which must still match.
   function findByCode(code){
-    code = String(code || "").trim();
-    return state.menuItems.find(function(m){ return String(m.code) === code; }) || null;
+    code = String(code || "").trim().toUpperCase();
+    if (!code) return null;
+    return state.menuItems.find(function(m){ return String(m.code).toUpperCase() === code; }) || null;
   }
   function renderMenu(){
     if (!state.menuItems.length){
@@ -1025,6 +1051,52 @@
     if (t.classList && t.classList.contains("row-code")){
       commitBlankRow(t.getAttribute("data-blank"));
     }
+  });
+
+  // ---------- Print Receipt (80mm thermal, via the device's native Print dialog) ----------
+  // This prints whatever is currently on the Order Slip (saved or not). On a tablet
+  // paired with a Bluetooth ESC/POS printer, a print-service app such as "RawBT" shows up
+  // as a normal printer in this dialog and converts it to the printer's own commands.
+  function renderPrintReceipt(){
+    var subtotal = subtotalOf(state.currentOrder);
+    var disc = computeDiscount(subtotal, els.discountType.value, els.discountSeniorPersons.value, els.discountPwdPersons.value, els.paxInput.value, els.discountPercent.value);
+    var html = "";
+    html += '<div class="pr-center pr-bold">' + escapeHtml(BRANCH_NAME) + '</div>';
+    html += '<div class="pr-center">' + escapeHtml(els.dateInput.value.trim()) + ' ' + escapeHtml(els.timeInput.value.trim()) + '</div>';
+    html += '<div class="pr-rule"></div>';
+    var metaLines = [];
+    if (els.osInput.value.trim()) metaLines.push("O.S. #: " + escapeHtml(els.osInput.value.trim()));
+    if (els.tableInput.value.trim()) metaLines.push("Table: " + escapeHtml(els.tableInput.value.trim()));
+    metaLines.push((dineType === "dine-in") ? "Dine In" : (dineType === "take-out" ? "Take Out" : ""));
+    if (els.paxInput.value.trim()) metaLines.push("Pax: " + escapeHtml(els.paxInput.value.trim()));
+    if (els.guestNameInput.value.trim()) metaLines.push("Guest: " + escapeHtml(els.guestNameInput.value.trim()));
+    if (els.waiterInput.value.trim()) metaLines.push("Waiter: " + escapeHtml(els.waiterInput.value.trim()));
+    if (els.cashierInput.value.trim()) metaLines.push("Cashier: " + escapeHtml(els.cashierInput.value.trim()));
+    metaLines.filter(Boolean).forEach(function(line){ html += '<div>' + line + '</div>'; });
+    html += '<div class="pr-rule"></div>';
+    state.currentOrder.forEach(function(l){
+      html += '<div class="pr-item">' +
+        '<div class="pr-row"><span>' + l.qty + ' x ' + escapeHtml(l.name) + '</span><span>' + peso(l.price * l.qty) + '</span></div>' +
+      '</div>';
+    });
+    html += '<div class="pr-rule"></div>';
+    html += '<div class="pr-row"><span>Subtotal</span><span>' + peso(subtotal) + '</span></div>';
+    if (disc.label){
+      html += '<div class="pr-row"><span>' + escapeHtml(disc.label) + '</span><span>-' + peso(disc.amount) + '</span></div>';
+    }
+    html += '<div class="pr-rule"></div>';
+    html += '<div class="pr-total-row"><span>TOTAL</span><span>' + peso(disc.total) + '</span></div>';
+    if (els.paymentModeInput.value){
+      html += '<div class="pr-row" style="margin-top:4px;"><span>Mode of Payment</span><span>' + escapeHtml(els.paymentModeInput.value) + '</span></div>';
+    }
+    html += '<div class="pr-rule"></div>';
+    html += '<div class="pr-center">Thank you for dining with us!</div>';
+    els.printArea.innerHTML = html;
+  }
+  els.printReceiptBtn.addEventListener("click", function(){
+    if (!state.currentOrder.length){ els.saveStatusNote.textContent = "Walang laman ang order — maglagay muna ng item bago i-print."; return; }
+    renderPrintReceipt();
+    window.print();
   });
 
   // ---------- Save order (local to this device only) ----------
