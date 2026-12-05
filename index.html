@@ -172,6 +172,8 @@
 </style>
 </head>
 <body>
+
+
 <div class="app">
 
   <header class="top">
@@ -185,19 +187,19 @@
         <label class="field-label" for="pinInput">Password / PIN</label>
         <input type="password" id="pinInput" autocomplete="off" inputmode="numeric">
       </div>
-      <button class="btn btn-primary" id="unlockBtn" type="button">I-unlock</button>
+      <button class="btn btn-primary" id="unlockBtn" type="button">Unlock</button>
       <div class="hint" id="pinError"></div>
     </div>
   </section>
 
   <div class="banner" id="sampleBanner" hidden>
-    <strong>Sample data pa ito.</strong> Placeholder ang presyo sa listahan ng menu sa ibaba — ipadala kay Jovi ang totoong presyo para ma-update.
+    <strong>This is still sample data.</strong> Prices in the menu list below are placeholders — send Jovi the real prices to update.
   </div>
 
   <section class="ticket">
     <div class="ticket-head"><h2>Branch</h2></div>
     <select id="branchSelect">
-      <option value="">— Piliin ang branch —</option>
+      <option value="">— Select branch —</option>
       <option>Angeles</option>
       <option>Cabanatuan</option>
       <option>San Rafael</option>
@@ -210,13 +212,13 @@
     <div class="ticket-head"><h2>Discount</h2></div>
     <div class="field">
       <select id="discountType">
-        <option value="none">Walang Discount</option>
+        <option value="none">No Discount</option>
         <option value="senior">Senior Citizen / PWD (20% + VAT-exempt)</option>
         <option value="percent">Percentage Discount</option>
       </select>
     </div>
     <div class="field" id="percentField" hidden>
-      <input type="number" id="discountPercent" min="0" max="100" step="1" placeholder="Ilang % halimbawa 10">
+      <input type="number" id="discountPercent" min="0" max="100" step="1" placeholder="Enter % e.g. 10">
     </div>
   </section>
 
@@ -266,21 +268,21 @@
     <div class="field-row">
       <div>
         <label class="field-label" for="guestNameInput">Name</label>
-        <input type="text" id="guestNameInput" placeholder="(opsyonal)" autocomplete="off">
+        <input type="text" id="guestNameInput" placeholder="(optional)" autocomplete="off">
       </div>
       <div>
         <label class="field-label" for="tableInput">Table #</label>
-        <input type="text" id="tableInput" inputmode="numeric" placeholder="hal. 7" autocomplete="off">
+        <input type="text" id="tableInput" inputmode="numeric" placeholder="e.g. 7" autocomplete="off">
       </div>
     </div>
     <div class="field-row">
       <div>
         <label class="field-label" for="guestAddressInput">Address</label>
-        <input type="text" id="guestAddressInput" placeholder="(opsyonal)" autocomplete="off">
+        <input type="text" id="guestAddressInput" placeholder="(optional)" autocomplete="off">
       </div>
       <div>
         <label class="field-label" for="paxInput">No. of Persons</label>
-        <input type="number" id="paxInput" min="1" step="1" placeholder="hal. 4">
+        <input type="number" id="paxInput" min="1" step="1" placeholder="e.g. 4">
       </div>
     </div>
     <div class="field-row">
@@ -297,7 +299,7 @@
 
     <table class="receipt" style="margin-top:14px;">
       <thead><tr><th class="num">Qty</th><th>Items</th><th class="num">Amount</th><th></th></tr></thead>
-      <tbody id="orderRows"><tr><td colspan="4" class="empty-state">Wala pang na-encode na item.</td></tr></tbody>
+      <tbody id="orderRows"><tr><td colspan="4" class="empty-state">No items entered yet.</td></tr></tbody>
     </table>
     <div style="margin-top:4px;">
       <div class="sum-line"><span>Subtotal</span><span class="mono" id="sumSubtotal">₱0.00</span></div>
@@ -316,53 +318,53 @@
       </div>
       <div>
         <label class="field-label" for="cashierInput">Cashier</label>
-        <input type="text" id="cashierInput" placeholder="Pangalan" autocomplete="off">
+        <input type="text" id="cashierInput" placeholder="Name" autocomplete="off">
       </div>
     </div>
 
-    <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">I-save ang Order sa Log</button>
-    <button class="btn btn-ghost btn-sm" id="clearOrderBtn" type="button" style="margin-top:8px; width:100%;">Bagong Order</button>
+    <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">Save Order to Log</button>
+    <button class="btn btn-ghost btn-sm" id="clearOrderBtn" type="button" style="margin-top:8px; width:100%;">New Order</button>
   </section>
 
   <section class="ticket" id="menuTicket">
     <details class="admin" id="adminDetails">
-      <summary>Code Reference ng Menu</summary>
+      <summary>Menu Code Reference</summary>
       <div class="admin-body">
-        <div class="hint">Sentralisado ito at pareho sa lahat ng branch. I-type ang CODE sa field sa itaas para i-encode ang order.</div>
+        <div class="hint">This is centralized and the same across all branches. Type the CODE in the field above to enter the order.</div>
         <div id="menuList"></div>
       </div>
     </details>
   </section>
 
   <section class="ticket" id="salesTicket" hidden>
-    <div class="ticket-head"><h2>Kabuuang Sales</h2></div>
+    <div class="ticket-head"><h2>Total Sales</h2></div>
     <div class="sales-grid">
-      <div class="sales-tile"><div class="label">Ngayong Araw</div><div class="value mono" id="salesToday">₱0.00</div></div>
-      <div class="sales-tile"><div class="label">Ngayong Buwan</div><div class="value mono" id="salesMonth">₱0.00</div></div>
-      <div class="sales-tile"><div class="label">Ngayong Taon</div><div class="value mono" id="salesYear">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">Today</div><div class="value mono" id="salesToday">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">This Month</div><div class="value mono" id="salesMonth">₱0.00</div></div>
+      <div class="sales-tile"><div class="label">This Year</div><div class="value mono" id="salesYear">₱0.00</div></div>
       <div class="sales-tile"><div class="label">All-Time</div><div class="value mono" id="salesAllTime">₱0.00</div></div>
     </div>
     <div style="margin-top:12px;" id="salesByBranch"></div>
-    <button class="btn btn-ghost btn-sm" id="exportSalesBtn" type="button" style="margin-top:14px; width:100%;">⬇ I-export ang Sales Data (CSV)</button>
+    <button class="btn btn-ghost btn-sm" id="exportSalesBtn" type="button" style="margin-top:14px; width:100%;">⬇ Export Sales Data (CSV)</button>
     <div class="hint" id="exportNote" style="margin-top:6px;"></div>
   </section>
 
   <section class="ticket" id="logTicket" hidden>
-    <div class="ticket-head"><h2>Log ng mga Order (dito sa device na ito)</h2></div>
-    <div id="logList" class="empty-state">Wala pang naka-log na order.</div>
+    <div class="ticket-head"><h2>Order Log (on this device)</h2></div>
+    <div id="logList" class="empty-state">No orders logged yet.</div>
   </section>
 
   <section class="ticket" id="pinSettingTicket" hidden>
     <div class="ticket-head"><h2>Admin Password</h2></div>
     <div class="field">
-      <label class="field-label" for="newPinInput">Baguhin ang Password/PIN</label>
-      <input type="text" id="newPinInput" placeholder="Bagong password">
+      <label class="field-label" for="newPinInput">Change Password/PIN</label>
+      <input type="text" id="newPinInput" placeholder="New password">
     </div>
-    <button class="btn btn-ghost btn-sm" id="savePinBtn" type="button">I-save ang Bagong Password</button>
+    <button class="btn btn-ghost btn-sm" id="savePinBtn" type="button">Save New Password</button>
     <div class="hint" id="pinSaveNote" style="margin-top:6px;"></div>
   </section>
 
-  <footer class="note">Laging i-double check ang total bago ibigay sa customer.</footer>
+  <footer class="note">Always double-check the total before giving it to the customer.</footer>
 </div>
 
 <script>
@@ -370,16 +372,16 @@
   "use strict";
 
   var SEED_MENU = [
-    { code:"01", name:"Steamed Rice", price:20, category:"Ulam" },
-    { code:"02", name:"Sinigang na Baboy", price:165, category:"Ulam" },
-    { code:"03", name:"Adobong Manok", price:145, category:"Ulam" },
-    { code:"04", name:"Sisig", price:155, category:"Ulam" },
-    { code:"05", name:"Pork BBQ (per stick)", price:35, category:"Ulam" },
-    { code:"06", name:"Lumpiang Shanghai (order)", price:110, category:"Ulam" },
-    { code:"07", name:"Pancit Canton", price:120, category:"Ulam" },
-    { code:"08", name:"Iced Tea", price:45, category:"Inumin" },
-    { code:"09", name:"Softdrinks", price:40, category:"Inumin" },
-    { code:"10", name:"Bottled Water", price:25, category:"Inumin" }
+    { code:"01", name:"Steamed Rice", price:20, category:"Main Dish" },
+    { code:"02", name:"Sinigang na Baboy", price:165, category:"Main Dish" },
+    { code:"03", name:"Adobong Manok", price:145, category:"Main Dish" },
+    { code:"04", name:"Sisig", price:155, category:"Main Dish" },
+    { code:"05", name:"Pork BBQ (per stick)", price:35, category:"Main Dish" },
+    { code:"06", name:"Lumpiang Shanghai (order)", price:110, category:"Main Dish" },
+    { code:"07", name:"Pancit Canton", price:120, category:"Main Dish" },
+    { code:"08", name:"Iced Tea", price:45, category:"Drinks" },
+    { code:"09", name:"Softdrinks", price:40, category:"Drinks" },
+    { code:"10", name:"Bottled Water", price:25, category:"Drinks" }
   ];
   var DEFAULT_PIN = "RUSTICA2026";
 
@@ -405,8 +407,8 @@
     allOrders: []
   };
 
-  // Lahat ng data (log, PIN) ay local sa device/browser na ito lang —
-  // walang cloud sync sa ibang branch. Extract via Export (OTG) kung kailangan.
+  // All data (log, PIN) is local to this device/browser only —
+  // no cloud sync with other branches. Extract via Export (OTG) if needed.
   var LS = {
     get: function(key, fallback){
       try{ var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }catch(e){ return fallback; }
@@ -429,7 +431,7 @@
     return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
   }
 
-  // ---------- Admin lock/unlock (5x tap sa title, walang ibang hint) ----------
+  // ---------- Admin lock/unlock (5x tap on title, no other hint) ----------
   function applyAdminVisibility(){
     var on = state.adminUnlocked;
     els.sampleBanner.hidden = !on;
@@ -469,19 +471,19 @@
       els.pinError.textContent = "";
       applyAdminVisibility();
     } else {
-      els.pinError.textContent = "Mali ang password/PIN.";
+      els.pinError.textContent = "Incorrect password/PIN.";
     }
   });
   els.pinInput.addEventListener("keydown", function(e){ if (e.key === "Enter") els.unlockBtn.click(); });
 
   els.savePinBtn.addEventListener("click", async function(){
     var val = (els.newPinInput.value || "").trim();
-    if (!val){ els.pinSaveNote.textContent = "Walang nailagay."; return; }
+    if (!val){ els.pinSaveNote.textContent = "Nothing entered."; return; }
     var hash = await sha256Hex(val);
     state.pinHash = hash;
     LS.set("rcbs-pinhash", hash);
     els.newPinInput.value = "";
-    els.pinSaveNote.textContent = "Na-save ang bagong password dito sa device na ito.";
+    els.pinSaveNote.textContent = "New password saved on this device.";
   });
 
   // ---------- Discount ----------
@@ -513,7 +515,7 @@
   }
   function renderMenu(){
     if (!state.menuItems.length){
-      els.menuList.innerHTML = '<div class="empty-state">Wala pang item sa menu.</div>';
+      els.menuList.innerHTML = '<div class="empty-state">No menu items yet.</div>';
       return;
     }
     var html = "";
@@ -528,8 +530,8 @@
   }
 
   // ---------- Order encoding (calculator keypad) ----------
-  // mode "code": tinatype ang menu code. mode "qty": tinatype ang quantity.
-  // "×" lumipat mula code patungong qty. "=" kinukumpirma. "C" nililinis lahat.
+  // mode "code": typing the menu code. mode "qty": typing the quantity.
+  // "×" switches from code to qty. "=" confirms. "C" clears everything.
   var calc = { mode: "code", code: "", qty: "" };
 
   function renderCalc(){
@@ -546,10 +548,10 @@
   function confirmCalcEntry(){
     var code = calc.code.trim();
     var qty = Math.max(1, Math.round(Number(calc.qty) || 1));
-    if (!code){ els.codeError.textContent = "Maglagay muna ng menu code."; return; }
+    if (!code){ els.codeError.textContent = "Enter a menu code first."; return; }
     var item = findByCode(code);
     if (!item){
-      els.codeError.innerHTML = '<span class="pill pill-warn">Walang item na may code na "' + escapeHtml(code) + '"</span>';
+      els.codeError.innerHTML = '<span class="pill pill-warn">No item with code "' + escapeHtml(code) + '"</span>';
       return;
     }
     var existing = state.currentOrder.find(function(l){ return l.code === item.code; });
@@ -563,7 +565,7 @@
       var k = btn.getAttribute("data-k");
       if (k === "clear"){ resetCalc(); return; }
       if (k === "x"){
-        if (!calc.code.trim()){ els.codeError.textContent = "Maglagay muna ng menu code."; return; }
+        if (!calc.code.trim()){ els.codeError.textContent = "Enter a menu code first."; return; }
         calc.mode = "qty"; els.codeError.textContent = ""; renderCalc(); return;
       }
       if (k === "eq"){ confirmCalcEntry(); return; }
@@ -671,7 +673,7 @@
     renderOrder();
   });
 
-  // ---------- Direct na pagsulat sa Order Slip (Qty + Code per row, parang papel) ----------
+  // ---------- Direct entry on the Order Slip (Qty + Code per row, like paper) ----------
   function blankRowEls(idx){
     return {
       qty: els.orderRows.querySelector('.row-qty[data-blank="' + idx + '"]'),
@@ -695,7 +697,7 @@
     if (!code) return;
     var item = findByCode(code);
     if (!item){
-      els.codeError.innerHTML = '<span class="pill pill-warn">Walang item na may code na "' + escapeHtml(code) + '"</span>';
+      els.codeError.innerHTML = '<span class="pill pill-warn">No item with code "' + escapeHtml(code) + '"</span>';
       return;
     }
     var qty = parseInt(r.qty.value, 10);
@@ -728,14 +730,14 @@
     }
   });
 
-  // ---------- Save order (local sa device na ito lang) ----------
+  // ---------- Save order (local to this device only) ----------
   function nextOsNumber(){
     var n = parseInt(els.osInput.value, 10);
     return isNaN(n) ? "" : String(n + 1);
   }
   els.saveOrderBtn.addEventListener("click", function(){
     if (!state.currentOrder.length) return;
-    if (!els.branchSelect.value){ alert("Piliin muna ang branch."); return; }
+    if (!els.branchSelect.value){ alert("Please select a branch first."); return; }
     var subtotal = subtotalOf(state.currentOrder);
     var disc = computeDiscount(subtotal, els.discountType.value, els.discountPercent.value);
     var order = {
@@ -763,7 +765,7 @@
       LS.set("rcbs-orders", state.allOrders);
       renderLog(state.allOrders.slice(0, 50));
       if (state.adminUnlocked) renderSales();
-      els.saveStatusNote.textContent = "Na-save ✓ (dito sa device na ito)";
+      els.saveStatusNote.textContent = "Saved ✓ (on this device)";
       state.currentOrder = [];
       els.osInput.value = nextOsNumber();
       syncSlipNo();
@@ -774,11 +776,11 @@
       updateOrderMeta();
       renderOrder();
     } catch(err){
-      els.saveStatusNote.textContent = "Hindi na-save. Subukan ulit.";
+      els.saveStatusNote.textContent = "Not saved. Please try again.";
     }
   });
 
-  // ---------- VOID (admin-only — tinatanggal sa sales, hindi binubura sa log) ----------
+  // ---------- VOID (admin-only — removed from sales, not deleted from log) ----------
   function toggleVoid(orderId){
     var ord = state.allOrders.find(function(o){ return o.id === orderId; });
     if (!ord) return;
@@ -792,7 +794,7 @@
   function renderLog(docs){
     if (!docs || !docs.length){
       els.logList.className = "empty-state";
-      els.logList.textContent = "Wala pang naka-log na order.";
+      els.logList.textContent = "No orders logged yet.";
       return;
     }
     els.logList.className = "";
@@ -814,8 +816,8 @@
       html += '<div class="log-row"' + (d.voided ? ' style="opacity:.55;"' : '') + '>' +
         '<div class="top"><span class="branch">' + escapeHtml(d.branch || "—") + (d.voided ? ' <span class="pill pill-warn">VOID</span>' : '') + '</span><span class="amount mono">' + peso(d.total) + '</span></div>' +
         '<div class="meta">' + metaBits.join(' &middot; ') + '</div>' +
-        '<details><summary>' + (d.items ? d.items.length : 0) + ' item — tingnan</summary><div class="mini-items">' + miniItems + '</div></details>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-void="' + d.id + '" style="margin-top:6px;">' + (d.voided ? "I-restore" : "VOID") + '</button>' +
+        '<details><summary>' + (d.items ? d.items.length : 0) + ' item(s) — view</summary><div class="mini-items">' + miniItems + '</div></details>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-void="' + d.id + '" style="margin-top:6px;">' + (d.voided ? "Restore" : "VOID") + '</button>' +
       '</div>';
     });
     els.logList.innerHTML = html;
@@ -848,17 +850,17 @@
     var rows = Object.keys(byBranch).sort().map(function(b){
       return '<div class="branch-sales-row"><span>' + escapeHtml(b) + '</span><span class="mono">' + peso(byBranch[b]) + '</span></div>';
     }).join("");
-    els.salesByBranch.innerHTML = rows || '<div class="empty-state">Walang data pa.</div>';
+    els.salesByBranch.innerHTML = rows || '<div class="empty-state">No data yet.</div>';
   }
 
-  // ---------- Export sales data (para sa OTG extraction) ----------
+  // ---------- Export sales data (for OTG extraction) ----------
   function toCsvCell(v){
     var s = String(v == null ? "" : v);
     return '"' + s.replace(/"/g, '""') + '"';
   }
   els.exportSalesBtn.addEventListener("click", async function(){
     var orders = state.allOrders || [];
-    var header = ["Petsa/Oras","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Pax","Cashier","Mga Item","Subtotal","Discount","Discount Amount","Total","Status"];
+    var header = ["Date/Time","Branch","Dine/Take Out","Guest Name","Address","Table #","O.S. #","Pax","Cashier","Items","Subtotal","Discount","Discount Amount","Total","Status"];
     var lines = [header.map(toCsvCell).join(",")];
     orders.forEach(function(o){
       var itemsStr = (o.items || []).map(function(it){ return (it.name || "?") + " x" + (it.qty != null ? it.qty : "?"); }).join(" | ");
@@ -879,20 +881,20 @@
       var downloads = window.claude ? await window.claude.use("downloads") : null;
       if (downloads){
         await downloads.save({ filename: fname, data: blob });
-        els.exportNote.textContent = "Na-download: " + fname + " — makukuha via OTG sa Downloads folder ng phone.";
+        els.exportNote.textContent = "Downloaded: " + fname + " — accessible via OTG in the phone's Downloads folder.";
         return;
       }
     } catch(e){}
-    // Fallback: plain browser download (kapag standalone file ito, hindi sa loob ng Claude viewer)
+    // Fallback: plain browser download (when this is a standalone file, not inside the Claude viewer)
     try{
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url; a.download = fname;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-      els.exportNote.textContent = "Na-download: " + fname;
+      els.exportNote.textContent = "Downloaded: " + fname;
     } catch(e){
-      els.exportNote.textContent = "Hindi na-download. Subukan ulit.";
+      els.exportNote.textContent = "Not downloaded. Please try again.";
     }
   });
 
@@ -916,7 +918,7 @@
       if (savedOs) els.osInput.value = savedOs;
       var savedCashier = localStorage.getItem("rcbs-cashier");
       if (savedCashier) els.cashierInput.value = savedCashier;
-      // Table # at Pax ay hindi na-restore (per-order lang, kailangan laging bago sa bawat shift)
+      // Table # and Pax are not restored (per-order only, should always be fresh each shift)
     }catch(e){}
 
     stampDateTime();
@@ -931,9 +933,10 @@
 
 if ("serviceWorker" in navigator){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("service-worker.js").catch(function(){ /* walang internet o hindi pa na-upload ang file — okay lang, normal browser pa rin ang gagana */ });
+    navigator.serviceWorker.register("service-worker.js").catch(function(){ /* no internet or file not uploaded yet — that's fine, the browser still works normally */ });
   });
 }
 </script>
+
 </body>
 </html>
