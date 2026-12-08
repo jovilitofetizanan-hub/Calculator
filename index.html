@@ -225,7 +225,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C28</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C29</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -267,6 +267,9 @@
           <button type="button" class="calc-key" data-k="dot">.</button>
           <button type="button" class="calc-key calc-eq" data-k="eq">=</button>
         </div>
+
+        <!-- Awtomatikong nakikita rito ang Total ng kasalukuyang Order Slip — rito rin pinindot para i-print. -->
+        <button class="btn btn-ghost btn-sm" id="printReceiptBtn" type="button" style="margin-top:10px; width:100%; font-size:18px;" title="Print Receipt (80mm)" aria-label="Print Receipt (80mm)">🖨</button>
       </div>
     <div class="hint" id="codeError" style="margin-top:8px;"></div>
   </section>
@@ -389,7 +392,6 @@
     </div>
 
     <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">Save Order to Log</button>
-    <button class="btn btn-ghost btn-sm" id="printReceiptBtn" type="button" style="margin-top:8px; width:100%; font-size:18px;" title="Print Receipt (80mm)" aria-label="Print Receipt (80mm)">🖨</button>
     <button class="btn btn-ghost btn-sm" id="clearOrderBtn" type="button" style="margin-top:8px; width:100%;">New Order</button>
     <button class="btn btn-danger" id="osVoidCancelBtn" type="button" style="margin-top:8px; border:1px solid var(--warn); width:100%;">VOID / CANCEL</button>
     <div class="hint" id="voidCancelPreview" style="margin-top:4px; text-align:center;"></div>
@@ -1341,6 +1343,15 @@
     els.orderTotal.textContent = peso(disc.total);
     els.discountHint.textContent = disc.warn || "";
     els.saveOrderBtn.disabled = state.currentOrder.length === 0;
+
+    // Awtomatikong i-record ang Total na ito sa Calculator's display, kasi doon na rin
+    // pinindot ang print icon — parang kakatapos lang mag-compute, ready na i-print.
+    var totalRounded = Math.round((disc.total || 0) * 100) / 100;
+    calc.display = String(totalRounded);
+    calc.first = null;
+    calc.operator = null;
+    calc.waitingForSecond = false;
+    renderCalc();
   }
 
   // ---------- Direct entry on the Order Slip (Qty + Code per row, like paper) ----------
