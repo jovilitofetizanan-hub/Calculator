@@ -225,7 +225,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C24</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C28</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -239,8 +239,6 @@
       <div class="hint" id="pinError"></div>
     </div>
   </section>
-
-  <button type="button" class="btn btn-ghost btn-sm" id="orderSlipTabBtn" style="width:100%; margin-bottom:4px;">Order Slip Calculator</button>
 
   <section class="ticket" id="calcSection">
       <div class="admin-body">
@@ -269,88 +267,6 @@
           <button type="button" class="calc-key" data-k="dot">.</button>
           <button type="button" class="calc-key calc-eq" data-k="eq">=</button>
         </div>
-
-        <details class="admin cashmgmt-divider" id="cashMgmtDetails">
-          <summary>Cash Management</summary>
-          <div class="admin-body">
-          <div class="cashmgmt-h3">Cash on Hand (Today)</div>
-          <div class="cash-tile-row">
-            <div class="sales-tile"><div class="label">Cash Sales (Today)</div><div class="value mono" id="cmCashSalesToday">₱0.00</div></div>
-            <div class="sales-tile"><div class="label">Cash on Hand</div><div class="value mono" id="cmCashOnHand">₱0.00</div></div>
-          </div>
-          <div class="hint" style="margin-top:6px;">Cash Sales (Today) minus today's deposits/pick-ups and cash-paid expenses below.</div>
-
-          <div class="cashmgmt-h3">Bank Deposit / E-Wallet / Pick-up</div>
-          <div class="hint" style="margin-bottom:6px;">Para sa pera na inilabas sa cash drawer — ideposito sa bangko, pinadala sa wallet, o pinick-up. Awtomatikong babawasin sa Cash on Hand.</div>
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="depositMethodInput">Paraan</label>
-              <select id="depositMethodInput">
-                <option value="Bank Deposit">Bank Deposit</option>
-                <option value="GCash">GCash</option>
-                <option value="Maya">Maya</option>
-                <option value="Other E-wallet">Ibang E-wallet</option>
-                <option value="Cash Pick-up">Cash Pick-up</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="depositAmountInput">Halaga</label>
-              <input type="number" id="depositAmountInput" min="0" step="0.01" placeholder="0.00">
-            </div>
-          </div>
-          <input type="text" id="depositNoteInput" placeholder="Note (optional) — e.g. pangalan ng wallet/account" autocomplete="off" style="margin-top:8px;">
-          <button class="btn btn-ghost btn-sm" id="addDepositBtn" type="button" style="width:100%; margin-top:8px;">+ I-record ang Deposit/Pick-up</button>
-          <div class="hint" id="depositNote" style="margin-top:4px; min-height:14px;"></div>
-          <div id="depositsListPanel" style="margin-top:8px;"></div>
-
-          <div class="cashmgmt-h3">Expenses</div>
-          <div class="hint" style="margin-bottom:6px;">Awtomatikong babawasin sa Sales report. Piliin kung saan galing ang pera.</div>
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="expenseDescInput">Para saan</label>
-              <input type="text" id="expenseDescInput" placeholder="e.g. Pamalengke, gasolina" autocomplete="off">
-            </div>
-            <div>
-              <label class="field-label" for="expenseAmountInput">Halaga</label>
-              <input type="number" id="expenseAmountInput" min="0" step="0.01" placeholder="0.00">
-            </div>
-          </div>
-          <div class="field" style="margin-top:8px;">
-            <label class="field-label" for="expenseSourceInput">Pinanggalingan ng pera</label>
-            <select id="expenseSourceInput">
-              <option value="cash">Cash on Hand (sales ngayong araw)</option>
-              <option value="changefund">Change Fund</option>
-            </select>
-          </div>
-          <button class="btn btn-ghost btn-sm" id="addExpenseBtn" type="button" style="width:100%; margin-top:4px;">+ I-record ang Expense</button>
-          <div class="hint" id="expenseNote" style="margin-top:4px; min-height:14px;"></div>
-          <div class="hint" style="margin-top:8px;">Net Sales (Today) pagkatapos ng Expenses: <span class="mono" id="cmNetSalesToday" style="font-weight:700;">₱0.00</span></div>
-          <div id="expensesListPanel" style="margin-top:8px;"></div>
-
-          <div class="cashmgmt-h3">Change Fund</div>
-          <div class="hint" style="margin-bottom:6px;">Palaging dapat nasa Change Fund ang starting amount sa katapusan ng araw — ito ang ginagamit pansamantala sa pamamalengke o may babayarang kailangan agad.</div>
-          <div class="field-row">
-            <div>
-              <label class="field-label" for="changeFundStartInput">Starting Amount</label>
-              <input type="number" id="changeFundStartInput" min="0" step="0.01" placeholder="e.g. 5000">
-            </div>
-            <div>
-              <label class="field-label" for="fundReturnAmountInput">Ibinalik (Replenish)</label>
-              <input type="number" id="fundReturnAmountInput" min="0" step="0.01" placeholder="0.00">
-            </div>
-          </div>
-          <div class="field-row" style="margin-top:8px;">
-            <button class="btn btn-ghost btn-sm" id="setFundStartBtn" type="button" style="width:100%;">Itakda ang Starting Amount</button>
-            <button class="btn btn-ghost btn-sm" id="addFundReturnBtn" type="button" style="width:100%;">+ I-record ang Replenish</button>
-          </div>
-          <div class="hint" id="fundNote" style="margin-top:4px; min-height:14px;"></div>
-          <div class="cash-tile-row" style="margin-top:10px;">
-            <div class="sales-tile"><div class="label">Current Balance</div><div class="value mono" id="cmFundBalance">₱0.00</div></div>
-            <div class="sales-tile"><div class="label">Status</div><div class="value mono" id="cmFundStatus" style="font-size:13px;">—</div></div>
-          </div>
-          <div id="fundTxListPanel" style="margin-top:8px;"></div>
-          </div>
-        </details>
       </div>
     <div class="hint" id="codeError" style="margin-top:8px;"></div>
   </section>
@@ -473,18 +389,101 @@
     </div>
 
     <button class="btn btn-primary" id="saveOrderBtn" type="button" style="margin-top:14px;">Save Order to Log</button>
-    <button class="btn btn-ghost btn-sm" id="printReceiptBtn" type="button" style="margin-top:8px; width:100%;">🖨 Print Receipt (80mm)</button>
+    <button class="btn btn-ghost btn-sm" id="printReceiptBtn" type="button" style="margin-top:8px; width:100%; font-size:18px;" title="Print Receipt (80mm)" aria-label="Print Receipt (80mm)">🖨</button>
     <button class="btn btn-ghost btn-sm" id="clearOrderBtn" type="button" style="margin-top:8px; width:100%;">New Order</button>
     <button class="btn btn-danger" id="osVoidCancelBtn" type="button" style="margin-top:8px; border:1px solid var(--warn); width:100%;">VOID / CANCEL</button>
     <div class="hint" id="voidCancelPreview" style="margin-top:4px; text-align:center;"></div>
     <div class="hint" id="voidOrderNote" style="margin-top:6px;"></div>
 
-    <!-- Menu Code Reference: nakatago by default sa loob ng Order Slip Calculator, lilitaw lang pag pinindot. -->
+    <!-- Menu Code Reference: nakatago by default sa loob ng Order Slip, lilitaw lang pag pinindot. -->
     <details class="admin" id="menuRefDetails" style="margin-top:18px;">
       <summary>Menu Code Reference</summary>
       <div class="admin-body">
         <div class="hint">This is centralized and the same across all branches. Type the CODE in the field above to enter the order.</div>
         <div id="menuList"></div>
+      </div>
+    </details>
+
+    <!-- Cash Management: nasa ilalim na ng Order Slip, nakatago rin by default, lilitaw lang pag pinindot. -->
+    <details class="admin cashmgmt-divider" id="cashMgmtDetails">
+      <summary>Cash Management</summary>
+      <div class="admin-body">
+      <div class="cashmgmt-h3">Cash on Hand (Today)</div>
+      <div class="cash-tile-row">
+        <div class="sales-tile"><div class="label">Cash Sales (Today)</div><div class="value mono" id="cmCashSalesToday">₱0.00</div></div>
+        <div class="sales-tile"><div class="label">Cash on Hand</div><div class="value mono" id="cmCashOnHand">₱0.00</div></div>
+      </div>
+      <div class="hint" style="margin-top:6px;">Cash Sales (Today) minus today's deposits/pick-ups and cash-paid expenses below.</div>
+
+      <div class="cashmgmt-h3">Bank Deposit / E-Wallet / Pick-up</div>
+      <div class="hint" style="margin-bottom:6px;">Para sa pera na inilabas sa cash drawer — ideposito sa bangko, pinadala sa wallet, o pinick-up. Awtomatikong babawasin sa Cash on Hand.</div>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="depositMethodInput">Paraan</label>
+          <select id="depositMethodInput">
+            <option value="Bank Deposit">Bank Deposit</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="Other E-wallet">Ibang E-wallet</option>
+            <option value="Cash Pick-up">Cash Pick-up</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="depositAmountInput">Halaga</label>
+          <input type="number" id="depositAmountInput" min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <input type="text" id="depositNoteInput" placeholder="Note (optional) — e.g. pangalan ng wallet/account" autocomplete="off" style="margin-top:8px;">
+      <button class="btn btn-ghost btn-sm" id="addDepositBtn" type="button" style="width:100%; margin-top:8px;">+ I-record ang Deposit/Pick-up</button>
+      <div class="hint" id="depositNote" style="margin-top:4px; min-height:14px;"></div>
+      <div id="depositsListPanel" style="margin-top:8px;"></div>
+
+      <div class="cashmgmt-h3">Expenses</div>
+      <div class="hint" style="margin-bottom:6px;">Awtomatikong babawasin sa Sales report. Piliin kung saan galing ang pera.</div>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="expenseDescInput">Para saan</label>
+          <input type="text" id="expenseDescInput" placeholder="e.g. Pamalengke, gasolina" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="expenseAmountInput">Halaga</label>
+          <input type="number" id="expenseAmountInput" min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label class="field-label" for="expenseSourceInput">Pinanggalingan ng pera</label>
+        <select id="expenseSourceInput">
+          <option value="cash">Cash on Hand (sales ngayong araw)</option>
+          <option value="changefund">Change Fund</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="addExpenseBtn" type="button" style="width:100%; margin-top:4px;">+ I-record ang Expense</button>
+      <div class="hint" id="expenseNote" style="margin-top:4px; min-height:14px;"></div>
+      <div class="hint" style="margin-top:8px;">Net Sales (Today) pagkatapos ng Expenses: <span class="mono" id="cmNetSalesToday" style="font-weight:700;">₱0.00</span></div>
+      <div id="expensesListPanel" style="margin-top:8px;"></div>
+
+      <div class="cashmgmt-h3">Change Fund</div>
+      <div class="hint" style="margin-bottom:6px;">Palaging dapat nasa Change Fund ang starting amount sa katapusan ng araw — ito ang ginagamit pansamantala sa pamamalengke o may babayarang kailangan agad.</div>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="changeFundStartInput">Starting Amount</label>
+          <input type="number" id="changeFundStartInput" min="0" step="0.01" placeholder="e.g. 5000">
+        </div>
+        <div>
+          <label class="field-label" for="fundReturnAmountInput">Ibinalik (Replenish)</label>
+          <input type="number" id="fundReturnAmountInput" min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <div class="field-row" style="margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" id="setFundStartBtn" type="button" style="width:100%;">Itakda ang Starting Amount</button>
+        <button class="btn btn-ghost btn-sm" id="addFundReturnBtn" type="button" style="width:100%;">+ I-record ang Replenish</button>
+      </div>
+      <div class="hint" id="fundNote" style="margin-top:4px; min-height:14px;"></div>
+      <div class="cash-tile-row" style="margin-top:10px;">
+        <div class="sales-tile"><div class="label">Current Balance</div><div class="value mono" id="cmFundBalance">₱0.00</div></div>
+        <div class="sales-tile"><div class="label">Status</div><div class="value mono" id="cmFundStatus" style="font-size:13px;">—</div></div>
+      </div>
+      <div id="fundTxListPanel" style="margin-top:8px;"></div>
       </div>
     </details>
       </div>
@@ -775,7 +774,7 @@
    "guestNameInput","guestAddressInput","dateInput","timeInput",
    "dineInBtn","takeOutBtn","slipNoDisplay",
    "calcExpr","calcResult","codeError",
-   "orderTicket","calcSection","orderSlipTabBtn","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
+   "orderTicket","calcSection","appVersion","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
    "orderTotal","saveStatusNote","saveOrderBtn","printReceiptBtn","printArea","clearOrderBtn",
    "menuList","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
    "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
@@ -835,14 +834,16 @@
     return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
   }
 
-  // ---------- Order Slip Calculator — single toggle button, one screen at a time ----------
-  // App opens straight into Calculator (looks like a plain calculator app). Pressing the button
-  // switches to Order Slip (+ Menu Code Reference); pressing it again switches back to Calculator.
-  els.orderSlipTabBtn.addEventListener("click", function(){
+  // ---------- Order Slip / Calculator — the title itself is the toggle ----------
+  // Tapping "Calculator" switches to Order Slip and the title changes to say "Order Slip";
+  // tapping "Order Slip" switches back to Calculator. Every tap ALSO counts toward the secret
+  // 10x-tap-within-3-seconds admin unlock below, regardless of which screen it switches to.
+  function toggleCalcOrderSlip(){
     var showingOrderSlip = !els.orderTicket.hidden;
     els.orderTicket.hidden = showingOrderSlip;
     els.calcSection.hidden = !showingOrderSlip;
-  });
+    els.appTitle.textContent = showingOrderSlip ? "Calculator" : "Order Slip";
+  }
 
   // ---------- Admin lock/unlock (10x tap on title, no other hint) ----------
   function applyAdminVisibility(){
@@ -856,6 +857,8 @@
 
   var secretTaps = [];
   els.appTitle.addEventListener("click", function(){
+    toggleCalcOrderSlip();
+
     var now = Date.now();
     secretTaps.push(now);
     secretTaps = secretTaps.filter(function(t){ return now - t < 3000; });
