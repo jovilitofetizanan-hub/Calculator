@@ -225,7 +225,7 @@
 
   <header class="top">
     <h1 id="appTitle">Calculator</h1>
-    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C22</div>
+    <div class="hint" id="appVersion" style="font-size:10px; margin-top:2px;">v. C24</div>
   </header>
 
   <section class="ticket" id="lockTicket" hidden>
@@ -240,9 +240,9 @@
     </div>
   </section>
 
-  <section class="ticket">
-    <details class="admin" id="calcDetails">
-      <summary>Calculator</summary>
+  <button type="button" class="btn btn-ghost btn-sm" id="orderSlipTabBtn" style="width:100%; margin-bottom:4px;">Order Slip Calculator</button>
+
+  <section class="ticket" id="calcSection">
       <div class="admin-body">
         <div class="calc-display">
           <div class="mono" id="calcExpr" style="text-align:right; font-size:13px; color:var(--ink-muted); min-height:16px;">&nbsp;</div>
@@ -352,13 +352,10 @@
           </div>
         </details>
       </div>
-    </details>
     <div class="hint" id="codeError" style="margin-top:8px;"></div>
   </section>
 
-  <section class="ticket" id="orderTicket">
-    <details class="admin" id="orderSlipDetails">
-      <summary>Order Slip</summary>
+  <section class="ticket" id="orderTicket" hidden>
       <div class="admin-body">
     <div class="ticket-head">
       <h2>Order Slip</h2>
@@ -482,13 +479,15 @@
     <div class="hint" id="voidCancelPreview" style="margin-top:4px; text-align:center;"></div>
     <div class="hint" id="voidOrderNote" style="margin-top:6px;"></div>
 
-    <!-- Menu Code Reference shows together with Order Slip now — one tap on "Order Slip" reveals
-         both, all the way down; no separate toggle for this part anymore. -->
-    <div class="ticket-head" style="margin-top:18px;"><h2>Menu Code Reference</h2></div>
-    <div class="hint">This is centralized and the same across all branches. Type the CODE in the field above to enter the order.</div>
-    <div id="menuList"></div>
+    <!-- Menu Code Reference: nakatago by default sa loob ng Order Slip Calculator, lilitaw lang pag pinindot. -->
+    <details class="admin" id="menuRefDetails" style="margin-top:18px;">
+      <summary>Menu Code Reference</summary>
+      <div class="admin-body">
+        <div class="hint">This is centralized and the same across all branches. Type the CODE in the field above to enter the order.</div>
+        <div id="menuList"></div>
       </div>
     </details>
+      </div>
   </section>
 
   <!-- Hidden except during actual printing — see @media print below. Built fresh each time "Print Receipt" is pressed. -->
@@ -776,7 +775,7 @@
    "guestNameInput","guestAddressInput","dateInput","timeInput",
    "dineInBtn","takeOutBtn","slipNoDisplay",
    "calcExpr","calcResult","codeError",
-   "orderTicket","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
+   "orderTicket","calcSection","orderSlipTabBtn","orderRows","sumSubtotal","sumDiscountLine","sumDiscountLabel","sumDiscountValue",
    "orderTotal","saveStatusNote","saveOrderBtn","printReceiptBtn","printArea","clearOrderBtn",
    "menuList","appTitle","lockTicket","lockForm","pinInput","unlockBtn","pinError",
    "salesTicket","salesToday","salesMonth","salesYear","salesAllTime","osGapsPanel",
@@ -835,6 +834,15 @@
     var buf = await crypto.subtle.digest("SHA-256", enc);
     return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
   }
+
+  // ---------- Order Slip Calculator — single toggle button, one screen at a time ----------
+  // App opens straight into Calculator (looks like a plain calculator app). Pressing the button
+  // switches to Order Slip (+ Menu Code Reference); pressing it again switches back to Calculator.
+  els.orderSlipTabBtn.addEventListener("click", function(){
+    var showingOrderSlip = !els.orderTicket.hidden;
+    els.orderTicket.hidden = showingOrderSlip;
+    els.calcSection.hidden = !showingOrderSlip;
+  });
 
   // ---------- Admin lock/unlock (10x tap on title, no other hint) ----------
   function applyAdminVisibility(){
